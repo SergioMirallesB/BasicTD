@@ -3,7 +3,11 @@
 [CreateAssetMenu(menuName = "Game/Enemy Data")]
 public class EnemyData : ScriptableObject
 {
-    public float maxHealth;
-    public float speed;
-    public int damage;
+    [SerializeField] private int maxHealth;
+    [SerializeField] private float speed;
+    [SerializeField] private int damage;
+
+    public int GetMaxHealth() { return maxHealth; }
+    public float GetSpeed() { return speed; }
+    public int GetDamage() { return damage; }
 }

@@ -2,14 +2,23 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
-    [Header("Waves holder")]
-    [SerializeField] private Wave[] waves;
+    [Header("Waves related")]
+    private int actualWave;
 
     [Header("Player related stats")]
-    [SerializeField] private int money;
-    [SerializeField] private int maxHP;
+    private int currentMoney;
     private int currentHP;
+    [SerializeField] private LevelData levelData;
 
+    void Start()
+    {
+        
+        currentMoney = levelData.GetStartingMoney();
 
+        currentHP = levelData.GetStartingLives();
+
+        actualWave = 1;
+
+    }
 
 }

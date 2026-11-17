@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 3416e2cc8f01b4f418a9eeee9f8916ec
+guid: 8e7e544306be2a64f8be7479514d4e62
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 846010472778899471
-    second: Botones_0
+      213: 5335395611212367035
+    second: TextoJuegoSERgio_0
   - first:
-      213: 547216540781403935
-    second: Botones_1
+      213: 2258703410535902710
+    second: TextoJuegoSERgio_1
   - first:
-      213: -7907714960023122294
-    second: Botones_2
+      213: -6265596418824741760
+    second: TextoJuegoSERgio_2
   - first:
-      213: 2194205617919688114
-    second: Botones_3
+      213: -7440368879615682293
+    second: TextoJuegoSERgio_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -86,7 +86,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,13 +137,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Botones_0
+      name: TextoJuegoSERgio_0
       rect:
         serializedVersion: 2
-        x: 1072
-        y: 1636
-        width: 1465
-        height: 511
+        x: 1077
+        y: 1639
+        width: 1435
+        height: 503
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -152,20 +152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f002f3aea02adbb00800000000000000
-      internalID: 846010472778899471
+      spriteID: bb4cd7e4a022b0a40800000000000000
+      internalID: 5335395611212367035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Botones_1
+      name: TextoJuegoSERgio_1
       rect:
         serializedVersion: 2
-        x: 1035
-        y: 935
-        width: 1313
-        height: 611
+        x: 1099
+        y: 928
+        width: 1309
+        height: 605
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f1f5e786b8a189700800000000000000
-      internalID: 547216540781403935
+      spriteID: 6fda4f5e8c6885f10800000000000000
+      internalID: 2258703410535902710
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Botones_2
+      name: TextoJuegoSERgio_2
       rect:
         serializedVersion: 2
-        x: 591
-        y: 337
-        width: 2326
-        height: 491
+        x: 595
+        y: 340
+        width: 2322
+        height: 485
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,14 +196,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8e87c60427224290800000000000000
-      internalID: -7907714960023122294
+      spriteID: 08cddfde0412c09a0800000000000000
+      internalID: -6265596418824741760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Botones_3
+      name: TextoJuegoSERgio_3
       rect:
         serializedVersion: 2
         x: 622
@@ -218,8 +218,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2bdf4445262637e10800000000000000
-      internalID: 2194205617919688114
+      spriteID: b09d2acbcef7eb890800000000000000
+      internalID: -7440368879615682293
       vertices: []
       indices: 
       edges: []
@@ -238,10 +238,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Botones_0: 846010472778899471
-      Botones_1: 547216540781403935
-      Botones_2: -7907714960023122294
-      Botones_3: 2194205617919688114
+      TextoJuegoSERgio_0: 5335395611212367035
+      TextoJuegoSERgio_1: 2258703410535902710
+      TextoJuegoSERgio_2: -6265596418824741760
+      TextoJuegoSERgio_3: -7440368879615682293
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

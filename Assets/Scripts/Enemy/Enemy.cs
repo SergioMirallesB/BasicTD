@@ -12,14 +12,16 @@ public abstract class Enemy : MonoBehaviour
 
     [Header("Path Related")]
     private Transform[] pathToFollow;
-    private int followingPoint = 0;
+    private int actualPoint = 0;
 
     private Coroutine movementCoroutine;
+
 
     private void Awake()
     {
         actualHP = maxHP;
     }
+
 
     public void SetPath(Path path)
     {
@@ -27,7 +29,7 @@ public abstract class Enemy : MonoBehaviour
 
         if (pathToFollow == null || pathToFollow.Length == 0) return;
 
-        followingPoint = 0;
+        actualPoint = 0;
 
         transform.position = pathToFollow[0].position;
 
@@ -40,9 +42,9 @@ public abstract class Enemy : MonoBehaviour
 
     private IEnumerator MoveAlongPath()
     {
-        while (followingPoint < pathToFollow.Length - 1)
+        while (actualPoint < pathToFollow.Length - 1)
         {
-            Vector3 targetPosition = pathToFollow[followingPoint + 1].position;
+            Vector3 targetPosition = pathToFollow[actualPoint + 1].position;
 
             while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
             {
@@ -70,10 +72,11 @@ public abstract class Enemy : MonoBehaviour
                 );
 
                 yield return null;
+
             }
 
             // Pasamos al siguiente punto
-            followingPoint++;
+            actualPoint++;
         }
 
         // El enemigo ha llegado al final del camino
@@ -82,9 +85,29 @@ public abstract class Enemy : MonoBehaviour
 
     private void OnPathCompleted()
     {
-        Debug.Log("El enemigo ha llegado al final del camino");
+        EventsManager.InvokeEnemyReachedEnd(damage);
 
         // Aquí puedes aplicar daño a la base y destruir al enemigo
         Destroy(gameObject);
     }
+
+    public void TakeDamage(int damage)
+    {
+
+        this.actualHP -= damage;
+
+        if (actualHP <= 0) Destroy(gameObject);
+
+    }
+
+    public float GetPathPercentage()
+    {
+
+        float lastPointTraveled = Vector2.Distance(this.transform.position, pathToFollow[actualPoint].position);
+
+        return Path.GetPercentage(actualPoint, lastPointTraveled);
+
+    }
+
+
 }

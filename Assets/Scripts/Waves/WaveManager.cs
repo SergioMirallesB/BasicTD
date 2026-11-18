@@ -6,7 +6,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private Path enemyRoute;
 
 
-    public IEnumerator LaunchWave(EnemySpawnData[] enemiesToSpawn)
+    public IEnumerator LaunchWave(EnemySpawnData[] enemiesToSpawn, GameManager gameMan)
     {
 
         foreach (EnemySpawnData waveRound in enemiesToSpawn) {
@@ -18,7 +18,6 @@ public class WaveManager : MonoBehaviour
                 GameObject enemy = Instantiate(waveRound.GetEnemy());
 
                 enemy.GetComponent<Enemy>().SetPath(enemyRoute);
-
 
                 yield return new WaitForSeconds(spawnInterval);
             }

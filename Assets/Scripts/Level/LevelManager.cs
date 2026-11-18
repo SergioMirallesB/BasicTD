@@ -14,7 +14,7 @@ public class Level : MonoBehaviour
     private int currentHP;
 
 
-    private void Start()
+    private void Awake()
     {
 
         actualWave = 0;
@@ -39,6 +39,15 @@ public class Level : MonoBehaviour
 
     }
 
+    public void TakeDamage(int damage)
+    {
+
+        currentHP -= damage;
+
+    }
+
+    public int GetCurrentHP () { return currentHP; }
+    public int GetCurrentMoney() { return currentMoney; }
 
 
 }

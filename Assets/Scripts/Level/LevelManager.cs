@@ -1,24 +1,44 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Level : MonoBehaviour
 {
     [Header("Waves related")]
+    [SerializeField] private Dictionary<int, EnemySpawnData[]> waves;
     private int actualWave;
 
     [Header("Player related stats")]
+    [SerializeField] private int startingMoney;
+    [SerializeField] private int startingHP;
     private int currentMoney;
     private int currentHP;
-    [SerializeField] private LevelData levelData;
 
-    void Start()
+
+    private void Start()
     {
-        
-        currentMoney = levelData.GetStartingMoney();
 
-        currentHP = levelData.GetStartingLives();
+        actualWave = 0;
 
-        actualWave = 1;
+        currentHP = startingHP;
+
+        currentMoney = startingMoney;
 
     }
+
+    public EnemySpawnData[] GetWave()
+    {
+
+        return waves[actualWave];
+
+    }
+
+    public void NextWave()
+    {
+
+        actualWave++;
+
+    }
+
+
 
 }

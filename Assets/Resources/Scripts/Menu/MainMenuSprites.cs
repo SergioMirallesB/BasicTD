@@ -5,7 +5,11 @@ public class MainMenuSprites : MonoBehaviour
 {
     [Header("Escenas")]
     [SerializeField] private string nombreEscenaCarga = "PantallaCarga";
-    [SerializeField] private string nombreEscenaOpciones = "Opciones";
+    [SerializeField] private string nombreEscenaMenu = "MainMenu";
+
+    [Header("Panel de Opciones")]
+    [SerializeField] private GameObject panelOpciones;           // Panel con las opciones del juego
+    [SerializeField] private bool cerrarAlVolverPulsar = false;  // Si es true, alterna abrir/cerrar al pulsar de nuevo
 
     [Header("Efectos Visuales (Escala y Flecha)")]
     [SerializeField] private float escalaAlPasarMouse = 1.15f;
@@ -23,11 +27,38 @@ public class MainMenuSprites : MonoBehaviour
     private Vector3 escalaObjetivo;
     private Vector3 posicionInicialFlecha;
     private bool estaSeleccionado;
+    private bool inicializado;
 
     private void Start()
     {
-        escalaOriginal = transform.localScale;
+        Iniciar();
+    }
+
+    void OnEnable()
+    {
+        Iniciar();
+    }
+
+    private void Iniciar()
+    {
+        Time.timeScale = 1f;
+        Debug.Log("Carga Menu");
+
+        if (!inicializado)
+        {
+            escalaOriginal = transform.localScale;
+
+            if (flechaSelector != null)
+            {
+                posicionInicialFlecha = flechaSelector.transform.localPosition;
+            }
+
+            inicializado = true;
+        }
+
         escalaObjetivo = escalaOriginal;
+        estaSeleccionado = false;
+        transform.localScale = escalaOriginal;
 
         if (audioSource == null)
         {
@@ -36,19 +67,19 @@ public class MainMenuSprites : MonoBehaviour
 
         if (flechaSelector != null)
         {
-            posicionInicialFlecha = flechaSelector.transform.localPosition;
+            flechaSelector.transform.localPosition = posicionInicialFlecha;
             flechaSelector.SetActive(false);
         }
     }
 
     private void Update()
     {
-        transform.localScale = Vector3.Lerp(transform.localScale, escalaObjetivo, velocidadEscala * Time.deltaTime);
+        float dt = Time.unscaledDeltaTime;
+        transform.localScale = Vector3.Lerp(transform.localScale, escalaObjetivo, velocidadEscala * dt);
 
-       
         if (estaSeleccionado && flechaSelector != null)
         {
-            float offsetX = Mathf.Sin(Time.time * velocidadPulsoFlecha) * amplitudPulsoFlecha;
+            float offsetX = Mathf.Sin(Time.unscaledTime * velocidadPulsoFlecha) * amplitudPulsoFlecha;
             flechaSelector.transform.localPosition = posicionInicialFlecha + new Vector3(offsetX, 0f, 0f);
         }
     }
@@ -95,8 +126,22 @@ public class MainMenuSprites : MonoBehaviour
         }
         else if (gameObject.name == "BotonOpciones")
         {
-            Debug.Log("Abriendo opciones...");
-            SceneManager.LoadScene(nombreEscenaOpciones);
+            if (panelOpciones != null)
+            {
+                bool nuevoEstado = cerrarAlVolverPulsar ? !panelOpciones.activeSelf : true;
+                panelOpciones.SetActive(nuevoEstado);
+                Debug.Log(nuevoEstado ? "Abriendo panel de opciones..." : "Cerrando panel de opciones...");
+            }
+            else
+            {
+                Debug.LogWarning("Asigna 'panelOpciones' en el Inspector de BotonOpciones.");
+            }
+        }
+        else if (gameObject.name == "BotonMenu" || gameObject.name == "BotonVolverMenu")
+        {
+            Time.timeScale = 1f;
+            Debug.Log("Volviendo al menú...");
+            SceneManager.LoadScene(nombreEscenaMenu, LoadSceneMode.Single);
         }
         else if (gameObject.name == "BotonSalir")
         {

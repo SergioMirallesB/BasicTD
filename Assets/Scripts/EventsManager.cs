@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 public static class EventsManager
 {
@@ -10,6 +11,15 @@ public static class EventsManager
     public static void InvokeEnemyCountModified (int modifier) { EnemyCountModified?.Invoke(modifier); }
 
 
+
+
+    public static event Action<Base> BaseSelected;
+    public static void InvokeBaseSelected(Base selectedBase) { BaseSelected?.Invoke(selectedBase); }
+
+
+
+    public static event Action<GameObject> BuyTurret;
+    public static void InvokeBuyTurret(GameObject turret) { BuyTurret?.Invoke(turret); }
 
 
 

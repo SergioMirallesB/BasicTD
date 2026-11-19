@@ -16,34 +16,26 @@ public class Level : MonoBehaviour
 
     private void Awake()
     {
-
         actualRound = 0;
 
         currentHP = startingHP;
 
         currentMoney = startingMoney;
-
     }
 
     public EnemySpawnData[] GetWave()
     {
-
         return round[actualRound];
-
     }
 
     public void NextRound()
     {
-
         actualRound++;
-
     }
 
     public void TakeDamage(int damage)
     {
-
         currentHP -= damage;
-
     }
 
     public int GetCurrentHP () { return currentHP; }

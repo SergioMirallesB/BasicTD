@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "PlayerInputs",
+    "maps": [
+        {
+            "name": "MouseRelated",
+            "id": "28afb2cb-91bf-4afc-9857-4fc8eb5affae",
+            "actions": [
+                {
+                    "name": "LeftClic",
+                    "type": "Button",
+                    "id": "80d98188-d853-40bb-a892-fc033152a475",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "0183eff8-3868-4c13-9b58-a1db1a386903",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LeftClic",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

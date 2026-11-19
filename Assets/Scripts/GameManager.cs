@@ -7,16 +7,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private ScreenManager scManager;
 
+    private Base currentSelectedBase;
+
     private void OnEnable()
     {
         EventsManager.EnemyReachedEnd += TakeDamage;
         EventsManager.RoundFinished += FinishRound;
+        EventsManager.BuyTurret += TryBuyTurret;
+        EventsManager.BaseSelected += BaseHandling;
     }
 
     private void OnDisable()
     {
         EventsManager.EnemyReachedEnd -= TakeDamage;
         EventsManager.RoundFinished -= FinishRound;
+        EventsManager.BuyTurret -= TryBuyTurret;
+        EventsManager.BaseSelected -= BaseHandling;
     }
 
     private void Start()
@@ -33,7 +39,7 @@ public class GameManager : MonoBehaviour
         StartCoroutine(waveManager.LaunchWave(currentLevel.GetWave()));
     }
 
-    public void FinishRound()
+    private void FinishRound()
     {
 
         scManager.EnableStartButton(true);
@@ -43,13 +49,42 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void TakeDamage(int damage)
+    private void TakeDamage(int damage)
     {
 
         currentLevel.TakeDamage(damage);
 
         scManager.UpdateLife(currentLevel.GetCurrentHP());
 
+    }
+
+    private void BaseHandling(Base selectedBase)
+    {
+        currentSelectedBase = selectedBase;
+    }
+
+    private void TryBuyTurret(GameObject turret)
+    {
+
+        Turret script = turret.GetComponent<Turret>();
+
+        if (currentLevel.GetCurrentMoney() > script.GetPrice())
+        {
+            print("Comprada!");
+
+
+
+            GameObject instance = Instantiate(turret);
+
+            Turret instanceScript = instance.GetComponent<Turret>();
+
+            instanceScript.transform.position = currentSelectedBase.transform.position + Vector3.back;
+
+            currentSelectedBase.BuildTurret(instance);
+
+            scManager.CloseMenus();
+
+        }
     }
 
 }

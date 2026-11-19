@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public abstract class Turret : MonoBehaviour
@@ -8,6 +7,7 @@ public abstract class Turret : MonoBehaviour
     [SerializeField] protected float attacksPerSecond;
 
     [SerializeField] protected float range;
+    [SerializeField] protected int price;
 
 
     protected abstract void Shoot();
@@ -21,5 +21,7 @@ public abstract class Turret : MonoBehaviour
 
         Gizmos.DrawWireSphere(transform.position, range);
     }
+
+    public int GetPrice() { return price; }
 
 }

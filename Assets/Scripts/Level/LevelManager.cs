@@ -4,8 +4,8 @@ using UnityEngine;
 public class Level : MonoBehaviour
 {
     [Header("Waves related")]
-    [SerializeField] private Dictionary<int, EnemySpawnData[]> waves;
-    private int actualWave;
+    [SerializeField] private Dictionary<int, EnemySpawnData[]> round;
+    private int actualRound;
 
     [Header("Player related stats")]
     [SerializeField] private int startingMoney;
@@ -17,7 +17,7 @@ public class Level : MonoBehaviour
     private void Awake()
     {
 
-        actualWave = 0;
+        actualRound = 0;
 
         currentHP = startingHP;
 
@@ -28,14 +28,14 @@ public class Level : MonoBehaviour
     public EnemySpawnData[] GetWave()
     {
 
-        return waves[actualWave];
+        return round[actualRound];
 
     }
 
-    public void NextWave()
+    public void NextRound()
     {
 
-        actualWave++;
+        actualRound++;
 
     }
 

@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 1945315053794905706}
   - component: {fileID: 8745599299806690899}
   m_Layer: 0
-  m_Name: Turret
+  m_Name: BasicTurret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -139,12 +139,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c24689b5bfcbdc4f83f5ca49927e177, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicTurret
-  head: {fileID: 1945315053794905706}
-  firePoint: {fileID: 70038430826439522}
-  range: 10
-  rotationSpeed: 0
-  fireRate: 0
   bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
+  attacksPerSecond: 2
+  range: 10
+  shootPoint: {fileID: 70038430826439522}
 --- !u!1 &5615733022107815818
 GameObject:
   m_ObjectHideFlags: 0

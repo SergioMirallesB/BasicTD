@@ -1,8 +1,11 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public abstract class Enemy : MonoBehaviour
 {
+    // DECLARACIÓN E INICIALIZACIÓN DE LAS VARIABLES
+    //----------------------------------------------
     [Header("Base Enemy Stats")]
     [SerializeField] private int maxHP;
     [SerializeField] private float speed;
@@ -16,30 +19,45 @@ public abstract class Enemy : MonoBehaviour
 
     private Coroutine movementCoroutine;
 
+    //GETTERS Y SETTERS
+    //----------------------------------------------
+    public void SetPath(Path path)
+    {
+        this.pathToFollow = path.GetRoute();
 
+    }
+
+    // MÉTODOS DE UNITY
+    //----------------------------------------------
     private void Awake()
     {
         actualHP = maxHP;
+        actualPoint = 0;
     }
 
+    // OTROS MÉTODOS
+    //----------------------------------------------
 
-    public void SetPath(Path path)
+        // Movimiento del enemigo por el mapa
+    public void StartMovement()
     {
-        pathToFollow = path.GetRoute();
-
         if (pathToFollow == null || pathToFollow.Length == 0) return;
 
-        actualPoint = 0;
-
+        // Posición en el primer punto del camino
         transform.position = pathToFollow[0].position;
 
-        // Iniciamos el movimiento
-        if (movementCoroutine != null)
-            StopCoroutine(movementCoroutine);
+        // Rotación inicial hacia el siguiente punto
+        Vector3 targetPosition = pathToFollow[actualPoint + 1].position;
+        transform.rotation = CalculateRotation(targetPosition);
+
+
+        // Inicio de la co-rutina de movimiento
+        if (movementCoroutine != null) StopCoroutine(movementCoroutine);
 
         movementCoroutine = StartCoroutine(MoveAlongPath());
     }
 
+        // Co-rutina del movimiento
     private IEnumerator MoveAlongPath()
     {
         while (actualPoint < pathToFollow.Length - 1)
@@ -48,65 +66,64 @@ public abstract class Enemy : MonoBehaviour
 
             while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
             {
-                // Calculamos la dirección hacia el siguiente punto
-                Vector3 direction = targetPosition - transform.position;
-
-                // Calculamos el ángulo en 2D
-                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-                // Creamos la rotación exclusivamente en Z
-                Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle - 90f);
-
-                // Rotamos suavemente
-                transform.rotation = Quaternion.RotateTowards(
-                    transform.rotation,
-                    targetRotation,
-                    360f * Time.deltaTime
-                );
+                // Rotamos
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, CalculateRotation(targetPosition), 360f * Time.deltaTime);
 
                 // Movemos al enemigo
-                transform.position = Vector3.MoveTowards(
-                    transform.position,
-                    targetPosition,
-                    speed * Time.deltaTime
-                );
+                transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
 
                 yield return null;
 
             }
 
-            // Pasamos al siguiente punto
             actualPoint++;
         }
 
-        // El enemigo ha llegado al final del camino
         OnPathCompleted();
     }
 
+        // Cuando el enemigo llega al final
     private void OnPathCompleted()
     {
         EventsManager.InvokeEnemyReachedEnd(damage);
 
-        // Aquí puedes aplicar daño a la base y destruir al enemigo
+        Die(false);
+    }
+
+        // Método de recibir daño
+    public void TakeDamage(int damage)
+    {
+        this.actualHP -= damage;
+
+        if (actualHP <= 0) Die(true);
+    }
+
+        // Método de muerte, contemplamos si damos loot o no
+    private void Die(bool loot)
+    {
+        // TODO Loot
+        EventsManager.InvokeEnemyCountModified(-1);
+
         Destroy(gameObject);
     }
 
-    public void TakeDamage(int damage)
+    // Cálculo de la rotación para mirar a una posición
+    private Quaternion CalculateRotation (Vector3 targetPosition)
     {
+        Vector3 direction = targetPosition - transform.position;
 
-        this.actualHP -= damage;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        if (actualHP <= 0) Destroy(gameObject);
-
+        return Quaternion.Euler(0f, 0f, angle - 90f);
     }
+     
 
+        // Devuelve el porcentaje del camino que lleva recorrido el enemigo
     public float GetPathPercentage()
     {
-
         float lastPointTraveled = Vector2.Distance(this.transform.position, pathToFollow[actualPoint].position);
 
         return Path.GetPercentage(actualPoint, lastPointTraveled);
-
     }
 
 

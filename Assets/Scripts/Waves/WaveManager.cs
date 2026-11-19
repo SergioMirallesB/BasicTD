@@ -5,9 +5,23 @@ public class WaveManager : MonoBehaviour
 {
     [SerializeField] private Path enemyRoute;
 
+    private int enemiesLeft = 0;
+    private bool spawnFinished = true;
 
-    public IEnumerator LaunchWave(EnemySpawnData[] enemiesToSpawn, GameManager gameMan)
+    private void OnEnable()
     {
+        EventsManager.EnemyCountModified += ModifyEnemiesLeft;
+    }
+
+    private void OnDisable()
+    {
+        EventsManager.EnemyCountModified -= ModifyEnemiesLeft;
+    }
+
+
+    public IEnumerator LaunchWave(EnemySpawnData[] enemiesToSpawn)
+    {
+        spawnFinished = false;
 
         foreach (EnemySpawnData waveRound in enemiesToSpawn) {
 
@@ -15,20 +29,31 @@ public class WaveManager : MonoBehaviour
 
             for (int i = 0; i < waveRound.GetAmount(); i++)
             {
+                yield return new WaitForSeconds(spawnInterval);
+
                 GameObject enemy = Instantiate(waveRound.GetEnemy());
 
-                enemy.GetComponent<Enemy>().SetPath(enemyRoute);
+                Enemy enemyScript = enemy.GetComponent<Enemy>();
 
-                yield return new WaitForSeconds(spawnInterval);
+                enemyScript.SetPath(enemyRoute);
+
+                enemyScript.StartMovement();
+
+                ModifyEnemiesLeft(1);
             }
 
 
         }
 
-
+        spawnFinished = true;
 
     }
 
 
+    private void ModifyEnemiesLeft(int modifier)
+    {
+        enemiesLeft += modifier;
 
+        if (enemiesLeft == 0 && spawnFinished) EventsManager.InvokeRoundFinished();
+    }
 }

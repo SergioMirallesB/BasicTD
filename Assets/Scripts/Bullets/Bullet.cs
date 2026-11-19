@@ -7,32 +7,26 @@ public class Bullet : MonoBehaviour
     [SerializeField] private int damage;
     [SerializeField] private float lifeTime;
 
-    private Vector2 direction;
-
     private void Start()
     {
         Destroy(gameObject, lifeTime);
     }
 
-    public void SetDirection(Vector2 direction)
-    {
-        this.direction = direction;
-    }
-
     private void Update()
     {
-        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        transform.position += (Vector3)(this.transform.up * speed * Time.deltaTime);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Enemy enemy = collision.GetComponentInParent<Enemy>();
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            print("Enemigo dañado");
+            Enemy enemy = collision.GetComponentInParent<Enemy>();
 
-        if (enemy == null)
-            return;
+            enemy.TakeDamage(damage);
 
-        enemy.TakeDamage(damage);
-
-        Destroy(gameObject);
+            Destroy(gameObject);
+        }
     }
 }

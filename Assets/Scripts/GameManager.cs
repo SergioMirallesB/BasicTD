@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,30 +10,38 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         EventsManager.EnemyReachedEnd += TakeDamage;
+        EventsManager.RoundFinished += FinishRound;
     }
 
     private void OnDisable()
     {
         EventsManager.EnemyReachedEnd -= TakeDamage;
+        EventsManager.RoundFinished -= FinishRound;
     }
 
     private void Start()
     {
-
-
         scManager.UpdateLife(currentLevel.GetCurrentHP());
         scManager.UpdateMoney(currentLevel.GetCurrentMoney());
-
-        startWave();
-
     }
 
-    private void startWave()
+    public void StartRound()
     {
 
-        StartCoroutine(waveManager.LaunchWave(currentLevel.GetWave(), this));
+        scManager.EnableStartButton(false);
+
+        StartCoroutine(waveManager.LaunchWave(currentLevel.GetWave()));
+    }
+
+    public void FinishRound()
+    {
+
+        scManager.EnableStartButton(true);
+
+        currentLevel.NextRound();
 
     }
+
 
     public void TakeDamage(int damage)
     {

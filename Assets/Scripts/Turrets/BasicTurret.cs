@@ -1,32 +1,73 @@
+using System.Collections;
 using UnityEngine;
 
+// Torreta básica, apunta y dispara una bala al enemigo más cercano a la meta
 public class BasicTurret : Turret
 {
-    [Header("Basic Turret Settings")]
-    [SerializeField] private GameObject bulletPrefab;
+    private Enemy currentTarget;
 
-    protected override void Attack()
+    [SerializeField] private Transform shootPoint;
+
+    private void Awake()
     {
-        Vector2 direction = currentTarget.transform.position - firePoint.position;
+        StartCoroutine(Activate());
+    }
 
-        float targetAngle = Mathf.Atan2(
-            direction.y,
-            direction.x
-        ) * Mathf.Rad2Deg - 90f;
 
-        if (Mathf.Abs(Mathf.DeltaAngle(
-            transform.eulerAngles.z,
-            targetAngle
-        )) > 5f)
-            return;
+    private IEnumerator Activate()
+    {
 
-        GameObject bullet = Instantiate(
-            bulletPrefab,
-            firePoint.position,
-            Quaternion.identity
-        );
+        while (true)
+        {
+            Aim();
 
-        bullet.GetComponent<Bullet>().SetDirection(direction.normalized);
+
+            if (currentTarget != null)
+            {
+                Rotate();
+                Shoot();
+            }
+
+            yield return new WaitForSeconds(1f / attacksPerSecond);
+
+        }
+
+    }
+
+
+    protected override void Aim()
+    {
+        Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, range, LayerMask.GetMask("Enemies"));
+
+        float closestPercentage = 0;
+        currentTarget = null;
+
+        foreach (Collider2D enemyCol in enemiesInRange)
+        {
+            Enemy enemy = enemyCol.gameObject.GetComponent<Enemy>();
+            print(enemy.GetPathPercentage());
+            if (enemy.GetPathPercentage() > closestPercentage) currentTarget = enemy;
+
+        }
+
+    }
+
+    private void Rotate()
+    {
+        Vector3 direction = currentTarget.transform.position - transform.position;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        this.transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
+    }
+
+    protected override void Shoot()
+    {
+        GameObject bulletInstance = Instantiate(bulletPrefab);
+
+        bulletInstance.transform.position = shootPoint.transform.position;
+
+        bulletInstance.transform.rotation = this.transform.rotation;
 
     }
 }

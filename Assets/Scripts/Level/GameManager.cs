@@ -112,11 +112,11 @@ public class GameManager : MonoBehaviour
         {
             currentLevel.SpendMoney(script.GetPrice());
 
-            GameObject instance = Instantiate(turret);
+            GameObject instance = Instantiate(turret, currentSelectedBase.transform);
 
             Turret instanceScript = instance.GetComponent<Turret>();
 
-            instanceScript.transform.position = currentSelectedBase.transform.position + Vector3.back;
+            instanceScript.transform.position += Vector3.forward;
 
             currentSelectedBase.BuildTurret(instance);
 

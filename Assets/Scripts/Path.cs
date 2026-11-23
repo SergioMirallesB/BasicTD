@@ -3,17 +3,49 @@ using UnityEngine;
 
 public class Path : MonoBehaviour
 {
-
-    [SerializeField] private Transform[] route;
+    // Variables
+    private Transform[] route;
     private static float[] cumulativeDistances;
     public static float totalLength;
-    
-    private void Awake()
+
+    // Getters and Setters
+    public Transform[] GetRoute()
     {
-        Initialize();
+        return route;
     }
 
-    private void Initialize()
+    // Unity methods
+    private void Awake()
+    {
+        CalculateRoute();
+
+        CalculateTotalLenght();
+    }
+
+    // Public methods
+        // Static Methods
+    public static float GetPercentage(int currentSegment, float lastPointTraveled)
+    {
+        if (cumulativeDistances == null || totalLength <= Mathf.Epsilon) return 0f;
+
+        return (cumulativeDistances[currentSegment] + lastPointTraveled) * 100f / totalLength;
+    }
+
+
+    // Private methods
+    private void CalculateRoute()
+    {
+        int childCount = transform.childCount;
+
+        route = new Transform[childCount];
+
+        for (int i = 0; i < childCount; i++)
+        {
+            route[i] = transform.GetChild(i);
+        }
+    }
+
+    private void CalculateTotalLenght()
     {
         if (route == null || route.Length < 2)
         {
@@ -34,19 +66,5 @@ public class Path : MonoBehaviour
         }
 
         totalLength = cumulativeDistances[route.Length - 1];
-    }
-
-    public Transform[] GetRoute()
-    {
-        return route;
-    }
-
-    public static float GetPercentage(int currentSegment, float lastPointTraveled)
-    {
-        if (cumulativeDistances == null || totalLength <= Mathf.Epsilon) return 0f;
-
-        return (cumulativeDistances[currentSegment] + lastPointTraveled) * 100f / totalLength;
-
-
     }
 }

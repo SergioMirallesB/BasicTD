@@ -4,29 +4,22 @@ using UnityEngine.UI;
 
 public class ScreenManager : MonoBehaviour
 {
+    // HUD variables
     [SerializeField] private TextMeshProUGUI txtLife;
     [SerializeField] private TextMeshProUGUI txtMoney;
     [SerializeField] private Button btnStartRound;
 
-        // Base Menús
+    // Shop & Stats menú
     [SerializeField] private GameObject buyTurretMenu;
     [SerializeField] private GameObject turretInfoMenu;
 
-    private void OnEnable()
-    {
-        EventsManager.BaseSelected += DisplayMenu;
-    }
-
-    private void OnDisable()
-    {
-        EventsManager.BaseSelected -= DisplayMenu;
-    }
-
     private void Awake()
     {
-        CloseMenus();
 
+        CloseMenus();
+    
     }
+
 
     public void UpdateMoney(int money)
     {
@@ -35,7 +28,7 @@ public class ScreenManager : MonoBehaviour
 
     }
 
-    public void UpdateLife(int lifes)
+    public void UpdateHP(int lifes)
     {
 
         txtLife.text = "Lifes: " + lifes;
@@ -47,7 +40,7 @@ public class ScreenManager : MonoBehaviour
         btnStartRound.enabled = enable;
     }
 
-    private void DisplayMenu(Base selectedBase)
+    public void DisplayMenu(Base selectedBase)
     {
 
         buyTurretMenu.SetActive(false);
@@ -56,18 +49,20 @@ public class ScreenManager : MonoBehaviour
 
         if (selectedBase.GetBuiltTurret() != null)
         {
-            SetupInfoMenu(selectedBase.GetBuiltTurret());
+            SetupInfoMenu(selectedBase);
 
             turretInfoMenu.SetActive(true);
         }
         else
         {
+            BuyMenuTurretHolder.SetBoundBase(selectedBase);
+
             buyTurretMenu.SetActive(true);
         }
 
     }
 
-    private void SetupInfoMenu(GameObject turret)
+    private void SetupInfoMenu(Base selectedBase)
     {
 
         // TODO

@@ -7,28 +7,47 @@ public class GameManager : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private ScreenManager scManager;
 
-    private Base currentSelectedBase;
-
     private void OnEnable()
     {
-        EventsManager.EnemyReachedEnd += TakeDamage;
+        // Round related
+        EventsManager.RoundStarted += StartRound;
         EventsManager.RoundFinished += FinishRound;
+        
+        EventsManager.EnemyReachedEnd += TakeDamage;
+        
+        // Buying related
         EventsManager.BuyTurret += TryBuyTurret;
         EventsManager.BaseSelected += BaseHandling;
+
+        // Game Loop related
+        EventsManager.FinishGame += HandleFinish;
+
+        // UI Related
+        EventsManager.UpdateUI += UpdateUI;
     }
 
     private void OnDisable()
     {
-        EventsManager.EnemyReachedEnd -= TakeDamage;
+        // Round related 
+        EventsManager.RoundStarted -= StartRound;
         EventsManager.RoundFinished -= FinishRound;
+
+        EventsManager.EnemyReachedEnd -= TakeDamage;
+        
+        // Buying related
         EventsManager.BuyTurret -= TryBuyTurret;
         EventsManager.BaseSelected -= BaseHandling;
+
+        // Game Loop related
+        EventsManager.FinishGame -= HandleFinish;
+
+        // UI Related
+        EventsManager.UpdateUI -= UpdateUI;
     }
 
     private void Start()
     {
-        scManager.UpdateLife(currentLevel.GetCurrentHP());
-        scManager.UpdateMoney(currentLevel.GetCurrentMoney());
+        UpdateUI();
     }
 
     public void StartRound()
@@ -54,13 +73,31 @@ public class GameManager : MonoBehaviour
 
         currentLevel.TakeDamage(damage);
 
-        scManager.UpdateLife(currentLevel.GetCurrentHP());
+    }
+
+    private void HandleFinish(bool victory)
+    {
+        // TODO
+        if (victory)
+        {
+            print("Ganaste!!!");
+        } else
+        {
+            print("Derrota...");
+        }
+
+        scManager.EnableStartButton(false);
+
+        Time.timeScale = 0;
 
     }
 
+
     private void BaseHandling(Base selectedBase)
     {
-        currentSelectedBase = selectedBase;
+
+        scManager.DisplayMenu(selectedBase);
+
     }
 
     private void TryBuyTurret(GameObject turret)
@@ -68,11 +105,12 @@ public class GameManager : MonoBehaviour
 
         Turret script = turret.GetComponent<Turret>();
 
-        if (currentLevel.GetCurrentMoney() > script.GetPrice())
+        Base currentSelectedBase = BuyMenuTurretHolder.GetBoundBase();
+
+
+        if (currentLevel.GetCurrentMoney() >= script.GetPrice())
         {
-            print("Comprada!");
-
-
+            currentLevel.SpendMoney(script.GetPrice());
 
             GameObject instance = Instantiate(turret);
 
@@ -84,7 +122,18 @@ public class GameManager : MonoBehaviour
 
             scManager.CloseMenus();
 
+        } else
+        {
+            print("Sin dinero");
+
+
         }
+    }
+
+    private void UpdateUI()
+    {
+        scManager.UpdateHP(currentLevel.GetCurrentHP());
+        scManager.UpdateMoney(currentLevel.GetCurrentMoney());
     }
 
 }

@@ -3,10 +3,13 @@ using UnityEngine;
 
 public class WaveManager : MonoBehaviour
 {
+    // Path related variables
     [SerializeField] private Path enemyRoute;
 
+    // Round related variables
     private int enemiesLeft = 0;
     private bool spawnFinished = true;
+
 
     private void OnEnable()
     {
@@ -41,12 +44,9 @@ public class WaveManager : MonoBehaviour
 
                 ModifyEnemiesLeft(1);
             }
-
-
         }
 
         spawnFinished = true;
-
     }
 
 

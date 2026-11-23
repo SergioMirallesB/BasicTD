@@ -29,6 +29,10 @@ public static class EventsManager
     public static void InvokeBaseSelected(Base selectedBase) { BaseSelected?.Invoke(selectedBase); }
 
 
+    public static event Action<GameObject,bool> DisplayInfoTurret;
+    public static void InvokeDisplayInfoTurre(GameObject turret, bool fromShop) { DisplayInfoTurret?.Invoke(turret, fromShop); }
+
+
     public static event Action<GameObject> BuyTurret;
     public static void InvokeBuyTurret(GameObject turret) { BuyTurret?.Invoke(turret); }
 

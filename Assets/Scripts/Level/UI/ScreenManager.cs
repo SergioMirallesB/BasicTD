@@ -11,7 +11,7 @@ public class ScreenManager : MonoBehaviour
 
     // Shop & Stats menú
     [SerializeField] private GameObject buyTurretMenu;
-    [SerializeField] private GameObject turretInfoMenu;
+    [SerializeField] private GameObject infoTurretMenu;
 
     private void Awake()
     {
@@ -43,15 +43,13 @@ public class ScreenManager : MonoBehaviour
     public void DisplayMenu(Base selectedBase)
     {
 
-        buyTurretMenu.SetActive(false);
-        //turretInfoMenu.SetActive(false);
-
+        CloseMenus();
 
         if (selectedBase.GetBuiltTurret() != null)
         {
-            SetupInfoMenu(selectedBase);
+            DisplayInfoTurret(selectedBase.GetBuiltTurret(), false);
 
-            turretInfoMenu.SetActive(true);
+            infoTurretMenu.SetActive(true);
         }
         else
         {
@@ -62,10 +60,10 @@ public class ScreenManager : MonoBehaviour
 
     }
 
-    private void SetupInfoMenu(Base selectedBase)
+    public void DisplayInfoTurret(GameObject turret, bool fromShop)
     {
 
-        // TODO
+        infoTurretMenu.GetComponent<InfoTurretMenu>().Setup(turret, fromShop);
 
     }
 
@@ -73,7 +71,12 @@ public class ScreenManager : MonoBehaviour
     {
 
         buyTurretMenu.SetActive(false);
-        //turretInfoMenu.SetActive(false);
+        CloseInfoTurretMenu();
+    }
+
+    public void CloseInfoTurretMenu()
+    {
+        infoTurretMenu.SetActive(false);
     }
 
 }

@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
         // Buying related
         EventsManager.BuyTurret += TryBuyTurret;
         EventsManager.BaseSelected += BaseHandling;
+        EventsManager.DisplayInfoTurret += DisplayInfoTurret;
 
         // Game Loop related
         EventsManager.FinishGame += HandleFinish;
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
         // Buying related
         EventsManager.BuyTurret -= TryBuyTurret;
         EventsManager.BaseSelected -= BaseHandling;
+        EventsManager.DisplayInfoTurret -= DisplayInfoTurret;
 
         // Game Loop related
         EventsManager.FinishGame -= HandleFinish;
@@ -100,6 +102,13 @@ public class GameManager : MonoBehaviour
 
     }
 
+    private void DisplayInfoTurret(GameObject turret, bool fromShop)
+    {
+
+        scManager.DisplayInfoTurret(turret, fromShop);
+
+    }
+
     private void TryBuyTurret(GameObject turret)
     {
 
@@ -112,11 +121,12 @@ public class GameManager : MonoBehaviour
         {
             currentLevel.SpendMoney(script.GetPrice());
 
-            GameObject instance = Instantiate(turret);
-
+            GameObject instance = Instantiate(turret, currentSelectedBase.transform);
             Turret instanceScript = instance.GetComponent<Turret>();
 
-            instanceScript.transform.position = currentSelectedBase.transform.position + Vector3.back;
+            instanceScript.SetupRange();
+
+            instanceScript.transform.position += Vector3.forward;
 
             currentSelectedBase.BuildTurret(instance);
 

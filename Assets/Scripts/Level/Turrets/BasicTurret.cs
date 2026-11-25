@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Burst.CompilerServices;
 using UnityEngine;
 
 // Torreta básica, apunta y dispara una bala al enemigo más cercano a la meta
@@ -8,13 +9,16 @@ public class BasicTurret : Turret
 
     [SerializeField] private Transform shootPoint;
 
-    private void Awake()
-    {
-        StartCoroutine(Activate());
+    public void SetCanFire(bool canFire) 
+    { 
+        this.canFire = canFire; 
     }
-
-
-    private IEnumerator Activate()
+    public override void Activate()
+    {
+        canFire = true;
+        if (loop == null) loop = StartCoroutine(AttackLoop());
+    }
+    private IEnumerator AttackLoop()
     {
 
         while (true)

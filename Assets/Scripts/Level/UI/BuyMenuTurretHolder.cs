@@ -23,9 +23,7 @@ public class BuyMenuTurretHolder : MonoBehaviour
 
     public void BuyTurret()
     {
-        EventsManager.InvokeBuyTurret(holdingTurret);
-
-        boundBase = null;
+        EventsManager.InvokeDisplayInfoTurret(holdingTurret, true);
 
     }
 

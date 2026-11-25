@@ -62,4 +62,12 @@ public class Level : MonoBehaviour
         EventsManager.InvokeUpdateUI();
     }
 
+
+    public void GainMoney (int amount)
+    {
+        currentMoney += amount;
+
+        EventsManager.InvokeUpdateUI();
+    }
+
 }

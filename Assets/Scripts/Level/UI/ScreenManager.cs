@@ -48,8 +48,6 @@ public class ScreenManager : MonoBehaviour
         if (selectedBase.GetBuiltTurret() != null)
         {
             DisplayInfoTurret(selectedBase.GetBuiltTurret(), false);
-
-            infoTurretMenu.SetActive(true);
         }
         else
         {
@@ -64,6 +62,8 @@ public class ScreenManager : MonoBehaviour
     {
 
         infoTurretMenu.GetComponent<InfoTurretMenu>().Setup(turret, fromShop);
+
+        infoTurretMenu.SetActive(true);
 
     }
 

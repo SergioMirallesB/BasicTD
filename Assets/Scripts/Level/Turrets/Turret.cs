@@ -14,12 +14,6 @@ public abstract class Turret : MonoBehaviour
 
     [SerializeField] protected GameObject rangeImage;
 
-    public void SetupRange()
-    {
-        rangeImage.transform.localScale = Vector3.one * range * 2;
-
-        SetVisibleRange(false);
-    }
     protected abstract void Shoot();
 
     protected abstract void Aim();
@@ -35,7 +29,13 @@ public abstract class Turret : MonoBehaviour
     public float GetAtksSpd() { return attacksPerSecond; }
     public float GetRange() { return range; }
     public bool GetCanFire() { return canFire; }
-    public void SetCanFire(bool canFire) { this.canFire = canFire; }
+
+
+    private void OnValidate()
+    {
+        rangeImage.transform.localScale = Vector3.one * range * 2;
+
+    }
 
     private void OnDrawGizmosSelected()
     {

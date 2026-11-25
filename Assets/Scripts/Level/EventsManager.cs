@@ -30,7 +30,7 @@ public static class EventsManager
 
 
     public static event Action<GameObject,bool> DisplayInfoTurret;
-    public static void InvokeDisplayInfoTurre(GameObject turret, bool fromShop) { DisplayInfoTurret?.Invoke(turret, fromShop); }
+    public static void InvokeDisplayInfoTurret(GameObject turret, bool fromShop) { DisplayInfoTurret?.Invoke(turret, fromShop); }
 
 
     public static event Action<GameObject> BuyTurret;

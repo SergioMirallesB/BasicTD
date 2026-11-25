@@ -112,23 +112,22 @@ public class GameManager : MonoBehaviour
     private void TryBuyTurret(GameObject turret)
     {
 
-        Turret script = turret.GetComponent<Turret>();
+        Turret instanceScript = turret.GetComponent<Turret>();
 
         Base currentSelectedBase = BuyMenuTurretHolder.GetBoundBase();
 
 
-        if (currentLevel.GetCurrentMoney() >= script.GetPrice())
+        if (currentLevel.GetCurrentMoney() >= instanceScript.GetPrice())
         {
-            currentLevel.SpendMoney(script.GetPrice());
+            currentLevel.SpendMoney(instanceScript.GetPrice());
 
-            GameObject instance = Instantiate(turret, currentSelectedBase.transform);
-            Turret instanceScript = instance.GetComponent<Turret>();
-
-            instanceScript.SetupRange();
+            instanceScript.SetVisibleRange(false);
+            BasicTurret script = (BasicTurret) instanceScript;
+            script.SetCanFire(true);
 
             instanceScript.transform.position += Vector3.forward;
 
-            currentSelectedBase.BuildTurret(instance);
+            currentSelectedBase.BuildTurret(turret);
 
             scManager.CloseMenus();
 

@@ -8,11 +8,14 @@ public class BasicTurret : Turret
 
     [SerializeField] private Transform shootPoint;
 
-    private void Awake()
-    {
-        StartCoroutine(Activate());
+    public void SetCanFire(bool canFire) 
+    { 
+        this.canFire = canFire; 
+        if (canFire)
+        {
+            StartCoroutine(Activate());
+        }
     }
-
 
     private IEnumerator Activate()
     {

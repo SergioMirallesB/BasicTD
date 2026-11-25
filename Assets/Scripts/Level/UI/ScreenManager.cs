@@ -45,13 +45,16 @@ public class ScreenManager : MonoBehaviour
 
         CloseMenus();
 
+        BuyMenuTurretHolder.SetBoundBase(selectedBase);
+
         if (selectedBase.GetBuiltTurret() != null)
         {
+
+
             DisplayInfoTurret(selectedBase.GetBuiltTurret(), false);
         }
         else
         {
-            BuyMenuTurretHolder.SetBoundBase(selectedBase);
 
             buyTurretMenu.SetActive(true);
         }

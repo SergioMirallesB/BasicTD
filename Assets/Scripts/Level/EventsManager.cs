@@ -36,6 +36,9 @@ public static class EventsManager
     public static event Action<GameObject> BuyTurret;
     public static void InvokeBuyTurret(GameObject turret) { BuyTurret?.Invoke(turret); }
 
+    public static event Action<GameObject> SellTurret;
+    public static void InvokeSellTurret(GameObject turret) { SellTurret?.Invoke(turret); }
+
 
     // UI RELATED EVENTS
     public static event Action UpdateUI;

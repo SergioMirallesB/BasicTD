@@ -11,6 +11,7 @@ public abstract class Turret : MonoBehaviour
     [SerializeField] protected float range;
     [SerializeField] protected int price;
     protected bool canFire;
+    protected Coroutine loop;
 
     [SerializeField] protected GameObject rangeImage;
 
@@ -18,6 +19,7 @@ public abstract class Turret : MonoBehaviour
 
     protected abstract void Aim();
 
+    public abstract void Activate();
 
     public void SetVisibleRange(bool visible)
     {

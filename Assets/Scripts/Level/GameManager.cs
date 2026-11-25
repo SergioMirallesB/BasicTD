@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
         
         // Buying related
         EventsManager.BuyTurret += TryBuyTurret;
+        EventsManager.SellTurret += SellTurret;
         EventsManager.BaseSelected += BaseHandling;
         EventsManager.DisplayInfoTurret += DisplayInfoTurret;
 
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
         
         // Buying related
         EventsManager.BuyTurret -= TryBuyTurret;
+        EventsManager.SellTurret -= SellTurret;
         EventsManager.BaseSelected -= BaseHandling;
         EventsManager.DisplayInfoTurret -= DisplayInfoTurret;
 
@@ -122,8 +124,7 @@ public class GameManager : MonoBehaviour
             currentLevel.SpendMoney(instanceScript.GetPrice());
 
             instanceScript.SetVisibleRange(false);
-            BasicTurret script = (BasicTurret) instanceScript;
-            script.SetCanFire(true);
+            instanceScript.Activate();
 
             instanceScript.transform.position += Vector3.forward;
 
@@ -137,6 +138,21 @@ public class GameManager : MonoBehaviour
 
 
         }
+    }
+
+    private void SellTurret(GameObject turret)
+    {
+        Base currentSelectedBase = BuyMenuTurretHolder.GetBoundBase();
+
+        GameObject builtTurret = currentSelectedBase.GetBuiltTurret();
+
+        currentLevel.GainMoney((int)(builtTurret.GetComponent<Turret>().GetPrice() * 0.75f));
+
+        Destroy(builtTurret);
+        currentSelectedBase.RemoveTurret();
+
+        scManager.CloseMenus();
+
     }
 
     private void UpdateUI()

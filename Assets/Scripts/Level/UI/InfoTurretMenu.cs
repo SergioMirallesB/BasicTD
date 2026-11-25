@@ -108,7 +108,7 @@ public class InfoTurretMenu : MonoBehaviour
     public void SellTurret()
     {
 
-        // TODO EventsManager.InvokeSellTurret(displayTurret);
+        EventsManager.InvokeSellTurret(displayTurret);
 
     }
 

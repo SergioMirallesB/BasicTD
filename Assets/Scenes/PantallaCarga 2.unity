@@ -232,7 +232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 56, y: -139}
+  m_AnchoredPosition: {x: 55, y: -139}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &171663317
@@ -255,7 +255,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: 'Charging
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
   m_sharedMaterial: {fileID: -7832974843644263387, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
@@ -321,7 +323,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -41.01622, y: 0, z: -63.459023, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1230,7 +1232,7 @@ MonoBehaviour:
   targetSceneName: BaseLevel
   minimumLoadTime: 10
   loadingText: {fileID: 171663317}
-  loadingPrefix: Cargando
+  loadingPrefix: Charging
   tankBody: {fileID: 1416268156}
   cannonOrMuzzle: {fileID: 397065282}
   bulletPrefab: {fileID: 3213027207384544481, guid: 6a9424a54b6c36d4b958a516c016926a, type: 3}
@@ -1239,7 +1241,7 @@ MonoBehaviour:
   shotInterval: 2
   recoilAmount: 0.25
   recoverySpeed: 9
-  idleBounceHeight: 0.04
+  idleBounceHeight: -0.23
   idleBounceSpeed: 3.5
   tankFacesRight: 1
 --- !u!1660057539 &9223372036854775807

@@ -228,7 +228,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f42f7f656558794d9a13cde17612490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowsTTS
-  textoTutorial: "\xA1Bienvenido al tutorial! 1. Haz clic en el hueco para ver la torreta. 2. Haz clic en la torreta para colocarla  y comprarla o venderla y defenderte. Presiona Spacio para empezar."
+  textoTutorial: 'Welcome to the tutorial!
+
+    Place the turrets before the enemies arrive.
+
+    Press Space to start'
 --- !u!4 &105091121
 Transform:
   m_ObjectHideFlags: 0
@@ -1350,7 +1354,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'You finish the tutorial
 
-    Now you can go to the Game.'
+    Now you can go to the real Game.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
   m_sharedMaterial: {fileID: -7832974843644263387, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
@@ -6328,7 +6332,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Welcome to the tutorial!\n1. Click the slot to view the turret.\n2. Click the turret to place it and buy or sell it\nand defend yourself.\n\nPress Space to start.
+  m_text: 'Welcome to the tutorial!
+
+    Place the turrets before the enemies arrive.
+
+    Press Space to start.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
   m_sharedMaterial: {fileID: -7832974843644263387, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}

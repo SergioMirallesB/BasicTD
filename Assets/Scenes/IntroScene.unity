@@ -569,7 +569,7 @@ MonoBehaviour:
   fadeToBlackDuration: 1
   audioSource: {fileID: 834768444}
   tankPassSound: {fileID: 8300000, guid: 2ebc7c3c2a099514da7da10996a69d5f, type: 3}
-  tankPassVolume: 0.507
+  tankPassVolume: 0.552
   titleSmashSound: {fileID: 8300000, guid: 51c0e13aee02ae94a9e80926c1edf8bb, type: 3}
   titleSmashVolume: 1
 --- !u!4 &834768443

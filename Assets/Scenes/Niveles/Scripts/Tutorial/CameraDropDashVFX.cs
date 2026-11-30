@@ -14,15 +14,24 @@ public class CameraDropDashVFX : MonoBehaviour
     public float minFallSpeed = 1400f;
     public float maxFallSpeed = 2800f;
 
-    [Header("2. Zona de bordes ")]
+    [Header("2. Zona de bordes")]
     [Range(0.05f, 0.45f)] public float sideMarginRatio = 0.22f;
     public float fadeInSpeed = 10f;
     public float fadeOutSpeed = 12f;
     public int canvasSortingOrder = 90;
 
+    [Header("3. Sonido de caída")]
+    public AudioClip fallLoopClip;       
+    public AudioClip fallStartOneShot;   
+    [Range(0f, 1f)] public float volume = 0.75f;
+    public float pitch = 1f;
+    public bool randomPitchSlightly = true;
+    public float audioFadeOutSpeed = 8f;
+
     private Canvas _canvas;
     private CanvasGroup _canvasGroup;
     private RectTransform _rootRect;
+    private AudioSource _audioSource;
     private readonly List<DashLine> _lines = new List<DashLine>();
     private bool _isActive = false;
 
@@ -38,8 +47,29 @@ public class CameraDropDashVFX : MonoBehaviour
     private void Awake()
     {
         BuildOverlayCanvas();
+        SetupAudioSource();
         CreateLines();
         SetActiveImmediate(false);
+    }
+
+    private void SetupAudioSource()
+    {
+        _audioSource = GetComponent<AudioSource>();
+        if (_audioSource == null)
+        {
+            _audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        _audioSource.playOnAwake = false;
+        _audioSource.loop = true;
+        _audioSource.spatialBlend = 0f; 
+        _audioSource.volume = 0f;
+        _audioSource.pitch = pitch;
+
+        if (fallLoopClip != null)
+        {
+            _audioSource.clip = fallLoopClip;
+        }
     }
 
     private void BuildOverlayCanvas()
@@ -96,7 +126,6 @@ public class CameraDropDashVFX : MonoBehaviour
         float marginWidth = width * sideMarginRatio;
         bool onLeft = Random.value < 0.5f;
 
-       
         float x = onLeft
             ? Random.Range(-halfW + 10f, -halfW + marginWidth)
             : Random.Range(halfW - marginWidth, halfW - 10f);
@@ -125,6 +154,8 @@ public class CameraDropDashVFX : MonoBehaviour
         float rate = _isActive ? fadeInSpeed : fadeOutSpeed;
         _canvasGroup.alpha = Mathf.MoveTowards(_canvasGroup.alpha, targetAlpha, rate * dt);
 
+        UpdateAudio(dt);
+
         if (_canvasGroup.alpha <= 0.001f && !_isActive)
             return;
 
@@ -145,9 +176,54 @@ public class CameraDropDashVFX : MonoBehaviour
         }
     }
 
+    private void UpdateAudio(float dt)
+    {
+        if (_audioSource == null || fallLoopClip == null) return;
+
+        if (_isActive)
+        {
+            if (!_audioSource.isPlaying)
+            {
+                _audioSource.clip = fallLoopClip;
+                _audioSource.Play();
+            }
+            _audioSource.volume = Mathf.MoveTowards(_audioSource.volume, volume, fadeInSpeed * dt);
+        }
+        else
+        {
+            if (_audioSource.isPlaying)
+            {
+                _audioSource.volume = Mathf.MoveTowards(_audioSource.volume, 0f, audioFadeOutSpeed * dt);
+                if (_audioSource.volume <= 0.001f)
+                {
+                    _audioSource.Stop();
+                }
+            }
+        }
+    }
+
     public void StartDashVFX()
     {
+        bool wasAlreadyActive = _isActive;
         _isActive = true;
+
+        if (!wasAlreadyActive)
+        {
+            float currentPitch = randomPitchSlightly
+                ? pitch * Random.Range(0.94f, 1.06f)
+                : pitch;
+
+            if (_audioSource != null)
+            {
+                _audioSource.pitch = currentPitch;
+            }
+
+            if (fallStartOneShot != null && _audioSource != null)
+            {
+                _audioSource.PlayOneShot(fallStartOneShot, volume);
+            }
+        }
+
         for (int i = 0; i < _lines.Count; i++)
         {
             ResetLine(_lines[i], randomY: true);
@@ -165,6 +241,21 @@ public class CameraDropDashVFX : MonoBehaviour
         if (_canvasGroup != null)
         {
             _canvasGroup.alpha = active ? 1f : 0f;
+        }
+
+        if (_audioSource != null)
+        {
+            if (active && fallLoopClip != null)
+            {
+                _audioSource.clip = fallLoopClip;
+                _audioSource.volume = volume;
+                _audioSource.Play();
+            }
+            else
+            {
+                _audioSource.volume = 0f;
+                _audioSource.Stop();
+            }
         }
     }
 }

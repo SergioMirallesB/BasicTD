@@ -969,6 +969,12 @@ MonoBehaviour:
   fadeInSpeed: 10
   fadeOutSpeed: 12
   canvasSortingOrder: 90
+  fallLoopClip: {fileID: 8300000, guid: 325cb5a6853b63541a78d83c5fdf2668, type: 3}
+  fallStartOneShot: {fileID: 8300000, guid: 325cb5a6853b63541a78d83c5fdf2668, type: 3}
+  volume: 0.75
+  pitch: 1
+  randomPitchSlightly: 1
+  audioFadeOutSpeed: 8
 --- !u!1 &1044039353
 GameObject:
   m_ObjectHideFlags: 0

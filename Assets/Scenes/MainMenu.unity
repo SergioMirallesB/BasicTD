@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 34717655}
   - component: {fileID: 34717657}
   - component: {fileID: 34717656}
+  - component: {fileID: 34717658}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -194,6 +195,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 34717654}
   m_CullTransparentMesh: 1
+--- !u!114 &34717658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34717654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 1.57, y: -2.15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &79932621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1912,8 +1928,8 @@ MonoBehaviour:
   amplitudPulsoFlecha: 0.08
   velocidadPulsoFlecha: 6
   audioSource: {fileID: 730274292}
-  sonidoHover: {fileID: 0}
-  sonidoClick: {fileID: 0}
+  sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
+  sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
 --- !u!61 &730274294
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2360,8 +2376,8 @@ MonoBehaviour:
   amplitudPulsoFlecha: 0.08
   velocidadPulsoFlecha: 6
   audioSource: {fileID: 842759874}
-  sonidoHover: {fileID: 0}
-  sonidoClick: {fileID: 0}
+  sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
+  sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
 --- !u!61 &842759876
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2590,6 +2606,7 @@ GameObject:
   - component: {fileID: 1086801981}
   - component: {fileID: 1086801983}
   - component: {fileID: 1086801982}
+  - component: {fileID: 1086801984}
   m_Layer: 0
   m_Name: TExto (1)
   m_TagString: Untagged
@@ -2654,6 +2671,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1086801980}
   m_CullTransparentMesh: 1
+--- !u!114 &1086801984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086801980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1097508561
 GameObject:
   m_ObjectHideFlags: 0
@@ -3860,7 +3892,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.358
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3966,8 +3998,8 @@ MonoBehaviour:
   amplitudPulsoFlecha: 0.08
   velocidadPulsoFlecha: 6
   audioSource: {fileID: 1721737175}
-  sonidoHover: {fileID: 0}
-  sonidoClick: {fileID: 0}
+  sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
+  sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
 --- !u!1 &1834929781
 GameObject:
   m_ObjectHideFlags: 0

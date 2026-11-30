@@ -5,9 +5,9 @@ using UnityEngine.UI;
 public class SliderJuiceAnimator : MonoBehaviour
 {
     [Header("Objetivos a animar")]
-    [Tooltip("Si se deja vacío, anima este mismo Slider solo.")]
+    [Tooltip("Si se deja vacío, anima este mismo Slider.")]
     public RectTransform targetToAnimate;
-    [Tooltip(" animar el tirador (Handle) por separado al moverlo.")]
+    [Tooltip("Opcional: anima el tirador (Handle) por separado al moverlo.")]
     public RectTransform handleTarget;
 
     [Header("Pulso al cambiar de valor")]

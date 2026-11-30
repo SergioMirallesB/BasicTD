@@ -15,10 +15,14 @@ public class NewTankLoadingScreen : MonoBehaviour
 
     [Header("Tanque y disparo por script")]
     public Transform tankBody;
-    public Transform cannonOrMuzzle; 
-    public GameObject bulletPrefab;  
+    public Transform cannonOrMuzzle;
+    public GameObject bulletPrefab;
     public float bulletSpeed = 12f;
-    public float bulletAngleOffset = -90f; 
+    public float bulletAngleOffset = -90f;
+
+    [Header("Partícula al destruir bala")]
+    public GameObject hitParticlePrefab;
+    public float particleLifetime = 2f;
 
     [Header("Ajustes de animación")]
     public float shotInterval = 0.8f;
@@ -116,6 +120,12 @@ public class NewTankLoadingScreen : MonoBehaviour
             Quaternion finalRot = baseRot * Quaternion.Euler(0f, 0f, bulletAngleOffset);
 
             GameObject bullet = Instantiate(bulletPrefab, spawnPos, finalRot);
+
+            if (hitParticlePrefab != null)
+            {
+                bullet.AddComponent<BulletImpactParticle>().Init(hitParticlePrefab, particleLifetime);
+            }
+
             Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
 
             if (rb != null)
@@ -204,6 +214,33 @@ public class NewTankLoadingScreen : MonoBehaviour
         private void Update()
         {
             transform.position += velocity * Time.unscaledDeltaTime;
+        }
+    }
+
+    private class BulletImpactParticle : MonoBehaviour
+    {
+        private GameObject particlePrefab;
+        private float lifetime;
+        private bool isQuitting;
+
+        public void Init(GameObject prefab, float life)
+        {
+            particlePrefab = prefab;
+            lifetime = life;
+        }
+
+        private void OnApplicationQuit()
+        {
+            // Evita instanciar objetos cuando Unity detiene la escena o cambia de nivel
+            isQuitting = true;
+        }
+
+        private void OnDestroy()
+        {
+            if (isQuitting || particlePrefab == null || !gameObject.scene.isLoaded) return;
+
+            GameObject fx = Instantiate(particlePrefab, transform.position, Quaternion.identity);
+            Destroy(fx, lifetime);
         }
     }
 }

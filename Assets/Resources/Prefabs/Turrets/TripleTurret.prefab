@@ -109,12 +109,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc7db2e1c7c03a449dd01edc8a79127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultipleShootsTurret
-  bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
   turretName: Triple Turret
-  attacksPerSecond: 2
-  range: 4
-  price: 200
+  attacksPerSecond: 1.5
+  range: 3
+  price: 250
   rangeImage: {fileID: 8016487805782765335}
+  bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
   shootPoints:
   - {fileID: 70038430826439522}
   - {fileID: 2284312614140456050}
@@ -239,7 +239,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 8, y: 8, z: 8}
+  m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1945315053794905706}

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public abstract class Enemy : MonoBehaviour
 {
@@ -20,6 +21,9 @@ public abstract class Enemy : MonoBehaviour
 
     private Coroutine movementCoroutine;
 
+    [Header("HP Bar")]
+    [SerializeField] private Slider hpBar;
+
     //GETTERS Y SETTERS
     //----------------------------------------------
     public void SetPath(Path path)
@@ -34,6 +38,9 @@ public abstract class Enemy : MonoBehaviour
     {
         actualHP = maxHP;
         actualPoint = 0;
+
+        hpBar.maxValue = maxHP;
+        hpBar.value = actualHP;
     }
 
     // OTROS MÉTODOS
@@ -43,9 +50,6 @@ public abstract class Enemy : MonoBehaviour
     public void StartMovement()
     {
         if (pathToFollow == null || pathToFollow.Length == 0) return;
-
-        // Posición en el primer punto del camino
-        transform.position = pathToFollow[0].position;
 
         // Rotación inicial hacia el siguiente punto
         Vector3 targetPosition = pathToFollow[actualPoint + 1].position;
@@ -68,11 +72,11 @@ public abstract class Enemy : MonoBehaviour
 
             while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
             {
-                // Rotamos
+                // Rotamos el cuerpo
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, CalculateRotation(targetPosition), 360f * Time.deltaTime);
 
-                // Movemos al enemigo
-                transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
+                // Movemos todo
+                transform.parent.transform.position = Vector3.MoveTowards(transform.parent.transform.position, targetPosition, speed * Time.deltaTime);
 
                 yield return null;
 
@@ -97,6 +101,8 @@ public abstract class Enemy : MonoBehaviour
     {
         this.actualHP -= damage;
 
+        hpBar.value = actualHP;
+
         if (actualHP <= 0) Die(true);
     }
 
@@ -113,7 +119,7 @@ public abstract class Enemy : MonoBehaviour
 
         EventsManager.InvokeEnemyCountModified(-1);
 
-        Destroy(gameObject);
+        Destroy(transform.parent.gameObject);
     }
 
     // Cálculo de la rotación para mirar a una posición
@@ -135,5 +141,21 @@ public abstract class Enemy : MonoBehaviour
         return Path.GetPercentage(actualPoint, lastPointTraveled);
     }
 
+    public void SliderChangeColor(Image fill)
+    {
+        float healthPercentage = hpBar.normalizedValue;
 
+        if (healthPercentage >= 0.5f)
+        {
+            // Verde -> Amarillo
+            float t = (healthPercentage - 0.5f) * 2f;
+            fill.color = Color.Lerp(Color.yellow, Color.green, t);
+        }
+        else
+        {
+            // Amarillo -> Rojo
+            float t = healthPercentage * 2f;
+            fill.color = Color.Lerp(Color.red, Color.yellow, t);
+        }
+    }
 }

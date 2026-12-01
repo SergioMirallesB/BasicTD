@@ -263,8 +263,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17321da61b64ac468912736ec77cdf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaBullet
-  speed: 10
-  damage: 40
+  speed: 15
+  damage: 25
   lifeTime: 5
   range: 2
   imgRange: {fileID: 8597039790966711229}

@@ -171,5 +171,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicBullet
   speed: 30
-  damage: 10
-  lifeTime: 3
+  damage: 3
+  lifeTime: 1

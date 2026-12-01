@@ -38,7 +38,7 @@ public class WaveManager : MonoBehaviour
 
                 GameObject enemy = Instantiate(waveRound.GetEnemy(), spawnPoint, Quaternion.identity);
 
-                Enemy enemyScript = enemy.GetComponent<Enemy>();
+                Enemy enemyScript = enemy.GetComponentInChildren<Enemy>();
 
                 enemyScript.SetPath(enemyRoute);
 

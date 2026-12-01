@@ -108,12 +108,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc7db2e1c7c03a449dd01edc8a79127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultipleShootsTurret
-  bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
   turretName: Double Turret
-  attacksPerSecond: 2
+  attacksPerSecond: 1.5
   range: 3
-  price: 100
+  price: 160
   rangeImage: {fileID: 8016487805782765335}
+  bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
   shootPoints:
   - {fileID: 70038430826439522}
   - {fileID: 4063084277532364564}

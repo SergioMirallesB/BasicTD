@@ -232,7 +232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 55, y: -139}
+  m_AnchoredPosition: {x: -152, y: -139}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &171663317
@@ -323,7 +323,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -41.01622, y: 0, z: -63.459023, w: 0}
+  m_margin: {x: -41.01622, y: 0, z: -302.12482, w: -35.855877}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1238,6 +1238,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 3213027207384544481, guid: 6a9424a54b6c36d4b958a516c016926a, type: 3}
   bulletSpeed: 4
   bulletAngleOffset: -90
+  hitParticlePrefab: {fileID: 3432958286849152088, guid: 87ee7299dd44ed747af24dbb91bcd33b, type: 3}
+  particleLifetime: 3.81
   shotInterval: 2
   recoilAmount: 0.25
   recoverySpeed: 9

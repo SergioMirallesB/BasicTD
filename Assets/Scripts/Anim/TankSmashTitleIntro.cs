@@ -11,16 +11,17 @@ public class TankSmashTitleIntro : MonoBehaviour
 
     [Header("2. Cámara que baja/cae al título")]
     public Camera introCamera;
-    public Transform cameraStartPoint;  
-    public Transform cameraTargetPoint; 
+    public Transform cameraStartPoint;
+    public Transform cameraTargetPoint;
     public float cameraDropDuration = 1.4f;
     public float cameraLandingShake = 0.12f;
+    public CameraDropDashVFX cameraDropDashVFX;
 
     [Header("3. Sprite del título")]
     public Transform titleTransform;
     public SpriteRenderer titleRenderer;
-    public Sprite destroyedTitleSprite; 
-    public bool flyAwayTitleOnHit = true;  
+    public Sprite destroyedTitleSprite;
+    public bool flyAwayTitleOnHit = true;
     public Vector2 titleFlyForce = new Vector2(8f, 10f);
     public float titleSpinSpeed = -420f;
 
@@ -30,20 +31,32 @@ public class TankSmashTitleIntro : MonoBehaviour
     public Transform tankEndPoint;
     public float tankDelayAfterDrop = 0.6f;
     public float tankSpeed = 14f;
+    public float tankNearDistance = 5f;
     public float impactShakeStrength = 0.35f;
     public float impactShakeDuration = 0.45f;
 
     [Header("5. Partículas de destrucción y polvo")]
-    public ParticleSystem[] tankTrailParticles;   
-    public ParticleSystem[] smashParticles;       
+    public ParticleSystem[] tankTrailParticles;
+    public ParticleSystem[] smashParticles;
+    public ParticleSystem[] triggerParticles;
+    public bool triggerParticlesOnlyOnce = true;
 
     [Header("6. Fundido a negro")]
-    public CanvasGroup blackFadeCanvasGroup;     
+    public CanvasGroup blackFadeCanvasGroup;
     public float delayBeforeFade = 0.5f;
     public float fadeToBlackDuration = 1.0f;
 
+    [Header("7. Efectos de sonido")]
+    public AudioSource audioSource;
+    public AudioClip tankPassSound;
+    [Range(0f, 1f)] public float tankPassVolume = 1f;
+    public AudioClip titleSmashSound;
+    [Range(0f, 1f)] public float titleSmashVolume = 1f;
+
     private bool isFinishing = false;
     private bool titleSmashed = false;
+    private bool tankNearSoundPlayed = false;
+    private bool triggerParticlesPlayed = false;
     private Vector2 titleVelocity;
     private float currentShake = 0f;
     private Vector3 cameraLogicalPos;
@@ -52,6 +65,16 @@ public class TankSmashTitleIntro : MonoBehaviour
     {
         if (introCamera == null)
             introCamera = Camera.main;
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
+        }
+        audioSource.playOnAwake = false;
 
         if (introCamera != null && cameraStartPoint != null)
         {
@@ -114,9 +137,42 @@ public class TankSmashTitleIntro : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        TryPlayTriggerParticles(other.transform);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TryPlayTriggerParticles(other.transform);
+    }
+
+    private void TryPlayTriggerParticles(Transform otherTransform)
+    {
+        if (triggerParticlesOnlyOnce && triggerParticlesPlayed)
+            return;
+
+        if (triggerParticles == null || triggerParticles.Length == 0)
+            return;
+
+        triggerParticlesPlayed = true;
+
+        foreach (var ps in triggerParticles)
+        {
+            if (ps == null) continue;
+
+            if (otherTransform != null)
+            {
+                ps.transform.position = otherTransform.position;
+            }
+
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            ps.Play();
+        }
+    }
+
     private IEnumerator PlayIntroSequence()
     {
-        
         if (introCamera != null && cameraStartPoint != null && cameraTargetPoint != null)
         {
             Vector3 startPos = cameraStartPoint.position;
@@ -127,15 +183,21 @@ public class TankSmashTitleIntro : MonoBehaviour
             float elapsed = 0f;
             float duration = Mathf.Max(0.1f, cameraDropDuration);
 
+            if (cameraDropDashVFX != null)
+                cameraDropDashVFX.StartDashVFX();
+
             while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                
+
                 float ease = t * t;
                 cameraLogicalPos = Vector3.Lerp(startPos, endPos, ease);
                 yield return null;
             }
+
+            if (cameraDropDashVFX != null)
+                cameraDropDashVFX.StopDashVFX();
 
             cameraLogicalPos = endPos;
             currentShake = cameraLandingShake;
@@ -143,7 +205,6 @@ public class TankSmashTitleIntro : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(tankDelayAfterDrop);
 
-      
         if (tankTrailParticles != null)
         {
             foreach (var ps in tankTrailParticles)
@@ -166,7 +227,19 @@ public class TankSmashTitleIntro : MonoBehaviour
                 float t = Mathf.Clamp01(elapsed / travelDuration);
                 tankTransform.position = Vector3.Lerp(start, end, t);
 
-            
+                if (!tankNearSoundPlayed)
+                {
+                    float distToReference = titleTransform != null
+                        ? Mathf.Abs(tankTransform.position.x - titleTransform.position.x)
+                        : Vector3.Distance(tankTransform.position, end);
+
+                    if (distToReference <= tankNearDistance)
+                    {
+                        tankNearSoundPlayed = true;
+                        PlaySound(tankPassSound, tankPassVolume);
+                    }
+                }
+
                 if (!titleSmashed && titleTransform != null)
                 {
                     float distToTitle = Mathf.Abs(tankTransform.position.x - titleTransform.position.x);
@@ -180,7 +253,12 @@ public class TankSmashTitleIntro : MonoBehaviour
             }
         }
 
-        
+        if (!tankNearSoundPlayed)
+        {
+            tankNearSoundPlayed = true;
+            PlaySound(tankPassSound, tankPassVolume);
+        }
+
         if (!titleSmashed)
         {
             SmashTitle();
@@ -188,7 +266,6 @@ public class TankSmashTitleIntro : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(delayBeforeFade);
 
-        
         yield return StartCoroutine(FadeAndLoadMenu());
     }
 
@@ -196,6 +273,8 @@ public class TankSmashTitleIntro : MonoBehaviour
     {
         titleSmashed = true;
         currentShake = impactShakeStrength;
+
+        PlaySound(titleSmashSound, titleSmashVolume);
 
         if (smashParticles != null)
         {
@@ -216,8 +295,15 @@ public class TankSmashTitleIntro : MonoBehaviour
         }
         else if (titleRenderer != null && destroyedTitleSprite == null)
         {
-            
             titleRenderer.enabled = false;
+        }
+    }
+
+    private void PlaySound(AudioClip clip, float volume)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip, volume);
         }
     }
 
@@ -225,6 +311,9 @@ public class TankSmashTitleIntro : MonoBehaviour
     {
         if (isFinishing) yield break;
         isFinishing = true;
+
+        if (cameraDropDashVFX != null)
+            cameraDropDashVFX.SetActiveImmediate(false);
 
         if (blackFadeCanvasGroup != null)
         {

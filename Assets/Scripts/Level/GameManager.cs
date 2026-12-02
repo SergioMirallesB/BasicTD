@@ -59,7 +59,6 @@ public class GameManager : MonoBehaviour
 
     public void StartRound()
     {
-
         scManager.EnableStartButton(false);
 
         StartCoroutine(waveManager.LaunchWave(currentLevel.GetWave()));
@@ -77,7 +76,8 @@ public class GameManager : MonoBehaviour
 
     private void TakeDamage(int damage)
     {
-
+        ParticleManager.Play(Particles.LoseLife, Vector3.zero);
+        SfxController.Play(SoundEffects.LoseLifeSfx);
         currentLevel.TakeDamage(damage);
 
     }
@@ -124,6 +124,8 @@ public class GameManager : MonoBehaviour
 
         if (currentLevel.GetCurrentMoney() >= instanceScript.GetPrice())
         {
+
+            SfxController.Play(SoundEffects.BuildingSfx);
             currentLevel.SpendMoney(instanceScript.GetPrice());
 
             instanceScript.SetVisibleRange(false);
@@ -143,8 +145,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void BtnClicSfx()
+    {
+
+        SfxController.Play(SoundEffects.ButtonSfx);
+
+    }
+
     private void SellTurret(GameObject turret)
     {
+
+        SfxController.Play(SoundEffects.SellSfx);
         Base currentSelectedBase = BuyMenuTurretHolder.GetBoundBase();
 
         GameObject builtTurret = currentSelectedBase.GetBuiltTurret();
@@ -160,8 +171,10 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
+
         scManager.UpdateHP(currentLevel.GetCurrentHP());
         scManager.UpdateMoney(currentLevel.GetCurrentMoney());
+
     }
 
 

@@ -112,6 +112,7 @@ MonoBehaviour:
   range: 5
   price: 250
   rangeImage: {fileID: 8016487805782765335}
+  audioSrc: {fileID: 0}
   bulletPrefab: {fileID: 6199132734067663828, guid: 67b3e8a5eeba6f342a7ef121a631391d, type: 3}
   shootPoint: {fileID: 70038430826439522}
 --- !u!1 &5615733022107815818

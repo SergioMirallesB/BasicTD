@@ -349,6 +349,7 @@ MonoBehaviour:
   - key: 0
     value: 10
   hpBar: {fileID: 8374686253143471284}
+  deathParticlesPrefab: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
 --- !u!1 &5856065129360092555
 GameObject:
   m_ObjectHideFlags: 0

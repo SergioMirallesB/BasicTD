@@ -21,8 +21,11 @@ public abstract class Enemy : MonoBehaviour
 
     private Coroutine movementCoroutine;
 
-    [Header("HP Bar")]
+    [Header("Miscelaneous")]
     [SerializeField] private Slider hpBar;
+
+    private bool dead = false; 
+
 
     //GETTERS Y SETTERS
     //----------------------------------------------
@@ -109,9 +112,16 @@ public abstract class Enemy : MonoBehaviour
         // Método de muerte, contemplamos si damos loot o no
     private void Die(bool loot)
     {
-        
+        if (dead) return;
+
+        dead = true;
+
+
+
         if (loot)
         {
+            SfxController.Play(SoundEffects.EnemyDeathSfx);
+            ParticleManager.Play(Particles.EnemyDeath, this.transform.position);
 
             EventsManager.InvokeReceiveLoot(drops);
 

@@ -89,7 +89,8 @@ public class MultipleBulletsTurret : Turret
 
         for (int i = 0; i < shootPoints.Length; i++)
         {
-
+            SfxController.Play(SoundEffects.DefaultShootSfx);
+            ParticleManager.Play(Particles.TurretShoot, shootPoints[i].transform.position);
             bulletInstance = Instantiate(i % 2 == 0 ? bulletPrefabs[0] : bulletPrefabs[1], shootPoints[i].transform.position, this.transform.rotation);
 
         }

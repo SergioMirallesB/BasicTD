@@ -31,8 +31,6 @@ public class MultipleShootsTurret : Turret
                 currentTarget = null;
                 Aim();
 
-                print(currentTarget);
-
                 if (currentTarget != null)
                 {
 
@@ -87,6 +85,9 @@ public class MultipleShootsTurret : Turret
 
         foreach (Transform shootPoint in shootPoints)
         {
+
+            SfxController.Play(SoundEffects.DefaultShootSfx);
+            ParticleManager.Play(Particles.TurretShoot, shootPoint.transform.position);
             bulletInstance = Instantiate(bulletPrefab, shootPoint.transform.position, shootPoint.transform.rotation);
 
         }

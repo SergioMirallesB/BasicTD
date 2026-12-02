@@ -34,4 +34,13 @@ public class AreaBullet : Bullet
 
     }
 
+    private void OnDisable()
+    {
+
+        ParticleManager.Play(Particles.BulletExplosion, this.transform.position);
+
+
+    }
+
+
 }

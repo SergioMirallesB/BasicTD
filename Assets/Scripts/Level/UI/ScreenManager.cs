@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ScreenManager : MonoBehaviour
@@ -13,8 +15,26 @@ public class ScreenManager : MonoBehaviour
     [SerializeField] private GameObject buyTurretMenu;
     [SerializeField] private GameObject infoTurretMenu;
 
+    [SerializeField] private RectTransform buyMenuRect;
+    [SerializeField] private RectTransform infoMenuRect;
+
+    private bool selectedBaseOnRight;
+
+    private Vector2 buyMenuAnchorMin;
+    private Vector2 buyMenuAnchorMax;
+
+    private Vector2 infoMenuAnchorMin;
+    private Vector2 infoMenuAnchorMax;
+
+
     private void Awake()
     {
+        buyMenuAnchorMin = buyMenuRect.anchorMin;
+        buyMenuAnchorMax = buyMenuRect.anchorMax;
+
+        infoMenuAnchorMin = infoMenuRect.anchorMin;
+        infoMenuAnchorMax = infoMenuRect.anchorMax;
+
 
         CloseMenus();
     
@@ -45,29 +65,36 @@ public class ScreenManager : MonoBehaviour
 
         CloseMenus();
 
+        SetMenuPosition(selectedBase);
+
         BuyMenuTurretHolder.SetBoundBase(selectedBase);
+
+        selectedBase.SetSelected(true);
 
         if (selectedBase.GetBuiltTurret() != null)
         {
 
-
             DisplayInfoTurret(selectedBase.GetBuiltTurret(), false);
+
         }
         else
         {
 
             buyTurretMenu.SetActive(true);
+
         }
 
     }
 
     public void DisplayInfoTurret(GameObject turret, bool fromShop)
     {
+        InfoTurretMenu infoMenu = infoTurretMenu.GetComponent<InfoTurretMenu>();
 
-        infoTurretMenu.GetComponent<InfoTurretMenu>().Setup(turret, fromShop);
+        infoMenu.SetShopOffsetDirection(!selectedBaseOnRight);
+
+        infoMenu.Setup(turret, fromShop);
 
         infoTurretMenu.SetActive(true);
-
     }
 
     public void CloseMenus()
@@ -75,11 +102,69 @@ public class ScreenManager : MonoBehaviour
 
         buyTurretMenu.SetActive(false);
         CloseInfoTurretMenu();
+
+        Base currentSelectedBase = BuyMenuTurretHolder.GetBoundBase();
+
+        if (currentSelectedBase != null)
+        {
+            currentSelectedBase.SetSelected(false);
+        }
     }
 
     public void CloseInfoTurretMenu()
     {
         infoTurretMenu.SetActive(false);
     }
+
+    private void SetMenuPosition(Base selectedBase)
+    {
+        Vector3 screenPosition = Camera.main.WorldToScreenPoint(
+            selectedBase.transform.position
+        );
+
+        selectedBaseOnRight = screenPosition.x > Screen.width / 2f;
+
+        bool menuOnRight = !selectedBaseOnRight;
+
+        SetMenuAnchors(
+            buyMenuRect,
+            buyMenuAnchorMin,
+            buyMenuAnchorMax,
+            selectedBaseOnRight
+        );
+
+        SetMenuAnchors(
+            infoMenuRect,
+            infoMenuAnchorMin,
+            infoMenuAnchorMax,
+            selectedBaseOnRight
+        );
+    }
+
+    private void SetMenuAnchors(
+    RectTransform rect,
+    Vector2 originalMin,
+    Vector2 originalMax,
+    bool flip)
+    {
+        if (flip)
+        {
+            rect.anchorMin = new Vector2(
+                1f - originalMax.x,
+                originalMin.y
+            );
+
+            rect.anchorMax = new Vector2(
+                1f - originalMin.x,
+                originalMax.y
+            );
+        }
+        else
+        {
+            rect.anchorMin = originalMin;
+            rect.anchorMax = originalMax;
+        }
+    }
+    
 
 }

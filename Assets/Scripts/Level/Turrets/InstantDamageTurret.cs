@@ -84,7 +84,8 @@ public class InstantDamageTurret : Turret
 
     protected override void Shoot()
     {
-
+        SfxController.Play(SoundEffects.SniperSfx);
+        ParticleManager.Play(Particles.TurretShoot, shootPoint.transform.position);
         currentTarget.TakeDamage(bulletPrefab.GetComponent<Bullet>().getDamage());
 
     }

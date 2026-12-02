@@ -84,6 +84,8 @@ public class BasicTurret : Turret
     protected override void Shoot()
     {
 
+        SfxController.Play(SoundEffects.DefaultShootSfx);
+        ParticleManager.Play(Particles.TurretShoot, shootPoint.transform.position);
         GameObject bulletInstance = Instantiate(bulletPrefab, shootPoint.transform.position, shootPoint.transform.rotation);
 
     }

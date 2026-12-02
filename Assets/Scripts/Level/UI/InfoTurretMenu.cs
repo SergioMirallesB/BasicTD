@@ -11,17 +11,37 @@ public class InfoTurretMenu : MonoBehaviour
     [SerializeField] private Image imageHolder;
     [SerializeField] private Button btnBuy;
     [SerializeField] private Button btnSell;
-    [SerializeField] private Button btnClose;
-    private Vector3 initialPosition;
+    [SerializeField] private Button btnClose; 
+    private RectTransform rectTransform;
+    private Vector2 initialAnchoredPosition;
 
     private Turret heldTurret;
     private GameObject displayTurret;
     private bool fromShop;
+    private float shopOffsetDirection = -1f;
 
     private void Awake()
     {
-        initialPosition = transform.position;
+        rectTransform = GetComponent<RectTransform>();
+        initialAnchoredPosition = rectTransform.anchoredPosition;
     }
+
+    private void OnEnable()
+    {
+        rectTransform.anchoredPosition = initialAnchoredPosition;
+
+        if (fromShop)
+        {
+            float offset = rectTransform.rect.width + 20f;
+
+            // La dirección se establecerá desde SCManager.
+            rectTransform.anchoredPosition += new Vector2(
+                shopOffsetDirection * offset,
+                0f
+            );
+        }
+    }
+
 
     private void DiscardPreview()
     {
@@ -33,7 +53,10 @@ public class InfoTurretMenu : MonoBehaviour
         displayTurret = null;
         heldTurret = null;
     }
-
+    public void SetShopOffsetDirection(bool menuOnRight)
+    {
+        shopOffsetDirection = menuOnRight ? -1f : 1f;
+    }
     public void Setup(GameObject turret, bool fromShop)
     {
         DiscardPreview();
@@ -42,6 +65,8 @@ public class InfoTurretMenu : MonoBehaviour
         if (fromShop)
         {
             displayTurret = Instantiate(turret, BuyMenuTurretHolder.GetBoundBase().transform);
+
+            displayTurret.GetComponent<SpriteRenderer>().sortingOrder += 1;
 
         } else
         {
@@ -68,22 +93,6 @@ public class InfoTurretMenu : MonoBehaviour
 
 
     }
-    private void OnEnable()
-    {
-        if (fromShop)
-        {
-            transform.position = initialPosition - new Vector3(
-                GetComponent<RectTransform>().rect.width + 20f,
-                0f,
-                0f
-            );
-        }
-        else
-        {
-            transform.position = initialPosition;
-        }
-    }
-
     private void OnDisable()
     {
         if (fromShop)

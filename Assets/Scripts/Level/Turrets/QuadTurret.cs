@@ -40,16 +40,17 @@ public class QuadTurret : Turret
                     for (int i = 0; i < 15;  i++)
                     {
 
+                        SfxController.Play(SoundEffects.DefaultShootSfx);
                         Shoot();
 
                         yield return rotateTimer;
                     }
                 }
 
-                yield return timer;
             }
 
             
+            yield return timer;
 
         }
 
@@ -95,6 +96,7 @@ public class QuadTurret : Turret
         foreach (Transform shootPoint in shootPoints)
         {
 
+            ParticleManager.Play(Particles.TurretShoot, shootPoint.transform.position);
             Instantiate(bulletPrefab, shootPoint.transform.position, shootPoint.transform.rotation);
 
         }

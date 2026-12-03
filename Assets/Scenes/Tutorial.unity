@@ -5050,7 +5050,7 @@ MonoBehaviour:
   turretDamage: 25
   turretProjectileSpeed: 8
   projectilePrefab: {fileID: 0}
-  projectileSprite: {fileID: 0}
+  projectileSprite: {fileID: -4183054011527375349, guid: 9d142be864636494e81a67f11823b68b, type: 3}
   rotateTurretTowardsTarget: 1
 --- !u!4 &1033548612
 Transform:

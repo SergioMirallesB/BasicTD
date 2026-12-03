@@ -660,7 +660,7 @@ Transform:
   m_GameObject: {fileID: 335617768}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.34, y: 1.44, z: 0}
+  m_LocalPosition: {x: 3.37, y: 3.56, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3146,13 +3146,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SfxController
   audioSrc: {fileID: 740407659}
   sfx:
+  - {fileID: 8300000, guid: fcd6fd40c1da7fc4881e9286a2c2ac11, type: 3}
   - {fileID: 8300000, guid: fa0fa5f6dea4e6d429e555bb9be4baa7, type: 3}
   - {fileID: 8300000, guid: 2d2a69afe2dda0542b7c765975e94116, type: 3}
   - {fileID: 8300000, guid: cf614810406fedb4a91cf761890eba69, type: 3}
   - {fileID: 8300000, guid: 1bb8e8acb5cded946bc5e91c79414e1b, type: 3}
   - {fileID: 8300000, guid: 2e51c9c9d5b85fb428c7660ee5e250db, type: 3}
+  - {fileID: 8300000, guid: 1058141b4cae73041bdbb46d71250879, type: 3}
   - {fileID: 8300000, guid: 9037c0cb4926e1d4bb7618f83ff23f9f, type: 3}
   - {fileID: 8300000, guid: edb9a3996b6b81140ad0851122f09250, type: 3}
+  - {fileID: 8300000, guid: 2cf1ead4aca836541be9f5600e3f8112, type: 3}
+  - {fileID: 8300000, guid: 0be39eaacad86234bae9245cd7cd35a5, type: 3}
   - {fileID: 8300000, guid: c7a9cdbd70dafd24ab54a4c66792ec28, type: 3}
 --- !u!4 &740407661
 Transform:
@@ -4358,7 +4362,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 148, y: 200}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1034429033
 MonoBehaviour:

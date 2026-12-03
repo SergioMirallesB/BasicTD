@@ -44,6 +44,8 @@ public abstract class Enemy : MonoBehaviour
 
         hpBar.maxValue = maxHP;
         hpBar.value = actualHP;
+
+        SfxController.Play(SoundEffects.EnemySpawnSfx);
     }
 
     // OTROS MÉTODOS

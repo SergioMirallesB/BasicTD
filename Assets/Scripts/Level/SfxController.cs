@@ -3,6 +3,9 @@ using UnityEngine;
 
 public enum SoundEffects
 {
+    // Bullets
+    ExplotionSfx,
+
     // Turrets
     DefaultShootSfx,
     SniperSfx,
@@ -13,10 +16,13 @@ public enum SoundEffects
     SellSfx,
 
     // Enemies
+    EnemySpawnSfx,
     EnemyDeathSfx,
 
     // UI
     ButtonSfx,
+    MenuOpenSfx,
+    MenuCloseSfx,
 
     // Others
     LoseLifeSfx,

@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6218632410507224457, guid: 31ec9b1f111155f4993ec13579810100, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d598af2a813a72a43bc00f3152060f31, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -112,7 +112,6 @@ MonoBehaviour:
   range: 5
   price: 250
   rangeImage: {fileID: 8016487805782765335}
-  audioSrc: {fileID: 0}
   bulletPrefab: {fileID: 6199132734067663828, guid: 67b3e8a5eeba6f342a7ef121a631391d, type: 3}
   shootPoint: {fileID: 70038430826439522}
 --- !u!1 &5615733022107815818

@@ -71,6 +71,7 @@ public class ScreenManager : MonoBehaviour
 
         selectedBase.SetSelected(true);
 
+
         if (selectedBase.GetBuiltTurret() != null)
         {
 
@@ -79,6 +80,9 @@ public class ScreenManager : MonoBehaviour
         }
         else
         {
+
+
+            SfxController.Play(SoundEffects.MenuOpenSfx);
 
             buyTurretMenu.SetActive(true);
 
@@ -94,11 +98,16 @@ public class ScreenManager : MonoBehaviour
 
         infoMenu.Setup(turret, fromShop);
 
+
+        SfxController.Play(SoundEffects.MenuOpenSfx);
+
         infoTurretMenu.SetActive(true);
     }
 
     public void CloseMenus()
     {
+
+        SfxController.Play(SoundEffects.MenuCloseSfx);
 
         buyTurretMenu.SetActive(false);
         CloseInfoTurretMenu();

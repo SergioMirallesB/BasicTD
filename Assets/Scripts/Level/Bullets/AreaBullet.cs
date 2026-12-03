@@ -37,6 +37,7 @@ public class AreaBullet : Bullet
     private void OnDisable()
     {
 
+        SfxController.Play(SoundEffects.ExplotionSfx);
         ParticleManager.Play(Particles.BulletExplosion, this.transform.position);
 
 

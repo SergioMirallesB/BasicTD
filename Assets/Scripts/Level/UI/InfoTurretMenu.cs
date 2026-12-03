@@ -123,6 +123,8 @@ public class InfoTurretMenu : MonoBehaviour
 
     public void CloseThis()
     {
+
+        SfxController.Play(SoundEffects.MenuCloseSfx);
         this.gameObject.SetActive(false);
     }
 

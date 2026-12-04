@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4276d035386aa6d4e99a5facb063ac1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PantallaCargaTorretaGiratoria
-  nombreEscenaJuego: Tutorial
+  indiceDelTutorial: 3
   textoPorcentaje: {fileID: 171663317}
   rectTorreta: {fileID: 1950187547}
   velocidadGiro: 200

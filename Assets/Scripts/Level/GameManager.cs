@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using UnityEditor.Overlays;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -87,10 +89,14 @@ public class GameManager : MonoBehaviour
         // TODO
         if (victory)
         {
-            print("Ganaste!!!");
+            StaticController.GetPersistentData().lastCompletedLevel ++;
+            SaveSystem.Save(StaticController.GetPersistentData());
+            SceneManager.LoadScene("SiguienteNivel");
+
+
         } else
         {
-            print("Derrota...");
+
         }
 
         scManager.EnableStartButton(false);

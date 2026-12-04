@@ -72,6 +72,9 @@ public class EnemyWaypointFollower : MonoBehaviour
    
     public void IrAlJuego()
     {
+        StaticController.GetPersistentData().completedTutorial = true;
+        SaveSystem.Save(StaticController.GetPersistentData());
+
         if (useLoadingScene && !string.IsNullOrEmpty(loadingSceneName))
         {
             pendingSceneToLoad = gameSceneName;

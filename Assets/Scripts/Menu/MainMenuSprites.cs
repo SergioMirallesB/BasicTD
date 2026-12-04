@@ -31,18 +31,26 @@ public class MainMenuSprites : MonoBehaviour
 
     private void Start()
     {
+        GetPersistentData();
         Iniciar();
     }
-
+    
+    /*
     void OnEnable()
     {
         Iniciar();
+    }*/
+
+    private void GetPersistentData()
+    {
+
+        StaticController.SetPersistentData(SaveSystem.Load());
+        Debug.Log(StaticController.GetPersistentData().completedTutorial);
     }
 
     private void Iniciar()
     {
         Time.timeScale = 1f;
-        Debug.Log("Carga Menu");
 
         if (!inicializado)
         {
@@ -122,7 +130,9 @@ public class MainMenuSprites : MonoBehaviour
         if (gameObject.name == "BotonJugar")
         {
             Debug.Log("Cargando pantalla de carga...");
-            SceneManager.LoadScene(nombreEscenaCarga);
+
+            SceneManager.LoadScene(Random.Range(1,3) * 2);
+                
         }
         else if (gameObject.name == "BotonOpciones")
         {
@@ -140,7 +150,6 @@ public class MainMenuSprites : MonoBehaviour
         else if (gameObject.name == "BotonMenu" || gameObject.name == "BotonVolverMenu")
         {
             Time.timeScale = 1f;
-            Debug.Log("Volviendo al menú...");
             SceneManager.LoadScene(nombreEscenaMenu, LoadSceneMode.Single);
         }
         else if (gameObject.name == "BotonSalir")

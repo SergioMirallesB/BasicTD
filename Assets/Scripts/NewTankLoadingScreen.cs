@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class NewTankLoadingScreen : MonoBehaviour
 {
     [Header("Escena a cargar")]
-    public string targetSceneName = "BaseLevel";
+    public int tutorialSceneIndex= 3;
     public float minimumLoadTime = 3.5f;
 
     [Header("Texto de carga")]
@@ -143,16 +143,13 @@ public class NewTankLoadingScreen : MonoBehaviour
 
     private IEnumerator LoadNextScene()
     {
-        if (string.IsNullOrEmpty(targetSceneName))
-        {
-            Debug.LogWarning("Target Scene Name está vacío en NewTankLoadingScreen.");
-            yield break;
-        }
 
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(targetSceneName);
+        int nextScene = StaticController.GetPersistentData().completedTutorial ? StaticController.GetPersistentData().lastCompletedLevel + 5 : tutorialSceneIndex;
+
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(nextScene);
         if (asyncLoad == null)
         {
-            Debug.LogError($"No se pudo cargar la escena '{targetSceneName}'. ");
+            Debug.LogError($"No se pudo cargar la escena '{nextScene}'. ");
             yield break;
         }
 

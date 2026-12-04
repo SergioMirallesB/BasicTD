@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Niveles/BaseLevel.unity
     guid: 2f3a42bd02d9b4d4c9ae52976449aa5f
   - enabled: 1
+    path: Assets/Scenes/Niveles/BaseLevel 2.unity
+    guid: 5e4dbf497dac99a469ef89bd2b32a8dc
+  - enabled: 1
     path: Assets/Scenes/Opciones.unity
     guid: 994daecfa18c42341b95c129dbb455ef
   - enabled: 1
@@ -32,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 9bdd2ef3f170b2248ade0061f9202e8f
+  - enabled: 1
+    path: Assets/Scenes/SiguienteNivel.unity
+    guid: be8a0f47978c90842a61c366a618e0c2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

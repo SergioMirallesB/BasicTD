@@ -6,7 +6,7 @@ using System.Collections;
 public class PantallaCargaTorretaGiratoria : MonoBehaviour
 {
     [Header("Escena de Destino")]
-    [SerializeField] private string nombreEscenaJuego = "Juego";
+    [SerializeField] private int indiceDelTutorial = 0;
 
     [Header("Elementos de UI")]
     [SerializeField] private TextMeshProUGUI textoPorcentaje; 
@@ -23,8 +23,10 @@ public class PantallaCargaTorretaGiratoria : MonoBehaviour
 
     private IEnumerator CargarEscenaLentaYGirando()
     {
-      
-        AsyncOperation operacion = SceneManager.LoadSceneAsync(nombreEscenaJuego);
+
+        int escenaACargar = StaticController.GetPersistentData().completedTutorial ? StaticController.GetPersistentData().lastCompletedLevel + 5 : indiceDelTutorial;
+
+        AsyncOperation operacion = SceneManager.LoadSceneAsync(escenaACargar);
         operacion.allowSceneActivation = false;
 
         float tiempoTranscurrido = 0f;

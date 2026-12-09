@@ -869,8 +869,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1028177432}
   m_HandleRect: {fileID: 1028177431}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.9999999
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2346,10 +2346,7 @@ MonoBehaviour:
   rounds:
   - key: 0
     value:
-    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 10
-      spawnInterval: 1
-    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
       amount: 10
       spawnInterval: 0.5
   - key: 1
@@ -2546,7 +2543,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1824132558}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.5673387
+  m_Size: 0.73050296
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2820,7 +2817,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 47.6
+  m_fontSize: 57.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6291,7 +6288,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 87
+  m_fontSize: 105.55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7564,7 +7561,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 87
+  m_fontSize: 105.55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

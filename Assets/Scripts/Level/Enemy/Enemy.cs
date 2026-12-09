@@ -110,6 +110,15 @@ public abstract class Enemy : MonoBehaviour
 
         if (actualHP <= 0) Die(true);
     }
+    public void Heal(int amount)
+    {
+        this.actualHP += amount;
+        if (this.actualHP > this.maxHP) this.actualHP = this.maxHP;
+
+        hpBar.value = actualHP;
+
+
+    }
 
         // Método de muerte, contemplamos si damos loot o no
     private void Die(bool loot)

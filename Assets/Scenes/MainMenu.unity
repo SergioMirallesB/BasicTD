@@ -1930,6 +1930,7 @@ MonoBehaviour:
   audioSource: {fileID: 730274292}
   sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
   sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
+  totalLevels: 0
 --- !u!61 &730274294
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2378,6 +2379,7 @@ MonoBehaviour:
   audioSource: {fileID: 842759874}
   sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
   sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
+  totalLevels: 2
 --- !u!61 &842759876
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4000,6 +4002,7 @@ MonoBehaviour:
   audioSource: {fileID: 1721737175}
   sonidoHover: {fileID: 8300000, guid: ace6b0f1110d8e644bad0717b5ef1135, type: 3}
   sonidoClick: {fileID: 8300000, guid: 1e154084e93f49343b2cb4059e718193, type: 3}
+  totalLevels: 0
 --- !u!1 &1834929781
 GameObject:
   m_ObjectHideFlags: 0

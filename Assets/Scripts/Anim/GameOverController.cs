@@ -1,6 +1,7 @@
 using System.Collections;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameOverController : MonoBehaviour
 {
@@ -262,6 +263,12 @@ public class GameOverController : MonoBehaviour
         textoGameOver.anchoredPosition = _posicionBaseTexto;
         textoGameOver.localScale = Vector3.one;
         textoGameOver.localRotation = Quaternion.identity;
+
+
+        yield return new WaitForSeconds(2f);
+
+        SceneManager.LoadScene("MainMenu");
+
     }
 
     private IEnumerator EscalarObjeto(Transform objetivo, Vector3 destino, float duracion)

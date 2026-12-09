@@ -43,9 +43,34 @@ public class MainMenuSprites : MonoBehaviour
 
     private void GetPersistentData()
     {
+        if (StaticController.GetPersistentData() != null)
+        {
+            if (StaticController.GetPersistentData().lastCompletedLevel >= StaticController.totalLevels)
+            {
+
+                StaticController.GetPersistentData().lastCompletedLevel = 0;
+                StaticController.GetPersistentData().gameWon = false;
+
+            }
+            return;
+
+        }
+
+
 
         StaticController.SetPersistentData(SaveSystem.Load());
-        Debug.Log(StaticController.GetPersistentData().completedTutorial);
+
+        print(StaticController.GetPersistentData().lastCompletedLevel);
+
+        if (StaticController.GetPersistentData().lastCompletedLevel >= StaticController.totalLevels)
+        {
+
+            StaticController.GetPersistentData().lastCompletedLevel = 0;
+            StaticController.GetPersistentData().gameWon = false;
+
+        }
+
+        
     }
 
     private void Iniciar()

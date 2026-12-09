@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class FullVictoryCelebration2D : MonoBehaviour
 {
@@ -337,6 +338,13 @@ public class FullVictoryCelebration2D : MonoBehaviour
         }
 
         victoryTitleText.transform.localScale = Vector3.one * titleFinalScale;
+
+        textAppeared = true;
+
+        yield return new WaitForSeconds(2f);
+
+        SceneManager.LoadScene("MainMenu");
+
     }
 
     private void AnimateVictoryTitleIdle()

@@ -56,6 +56,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        scManager.EnableStartButton(true);
+        Time.timeScale = 1;
         UpdateUI();
     }
 
@@ -86,22 +88,44 @@ public class GameManager : MonoBehaviour
 
     private void HandleFinish(bool victory)
     {
-        // TODO
         if (victory)
         {
             StaticController.GetPersistentData().lastCompletedLevel ++;
+
+            if (StaticController.GetPersistentData().lastCompletedLevel >= StaticController.totalLevels)
+            {
+
+                StaticController.GetPersistentData().gameWon = true;
+            }
             SaveSystem.Save(StaticController.GetPersistentData());
-            SceneManager.LoadScene("SiguienteNivel");
+            
+            if (!StaticController.GetPersistentData().gameWon)
+            {
+
+                SceneManager.LoadScene("SiguienteNivel");
+
+            } else
+            {
+
+                SceneManager.LoadScene("Victoria");
+
+            }
 
 
         } else
         {
+            print("Derrota");
+            print(StaticController.GetPersistentData().lastCompletedLevel);
+            StaticController.GetPersistentData().lastCompletedLevel = 0;
+            StaticController.GetPersistentData().gameWon = false;
+
+            SaveSystem.Save(StaticController.GetPersistentData());
+            
+            SceneManager.LoadScene("GameOver");
 
         }
 
         scManager.EnableStartButton(false);
-
-        Time.timeScale = 0;
 
     }
 

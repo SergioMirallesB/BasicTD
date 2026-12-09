@@ -4789,10 +4789,55 @@ MonoBehaviour:
   rounds:
   - key: 0
     value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 3
+  - key: 1
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 5
+      spawnInterval: 1
     - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
-      amount: 25
+      amount: 15
+      spawnInterval: 1
+  - key: 2
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 1
+      spawnInterval: 1
+  - key: 3
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 20
+      spawnInterval: 1
+  - key: 4
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 15
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 2
+      spawnInterval: 2
+  - key: 5
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 1
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
       spawnInterval: 0.1
-  startingMoney: 1000
+  - key: 6
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 1
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 0.1
+  startingMoney: 100
   startingHP: 20
 --- !u!114 &624975322
 MonoBehaviour:

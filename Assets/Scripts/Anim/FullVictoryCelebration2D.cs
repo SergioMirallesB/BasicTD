@@ -14,7 +14,7 @@ public class FullVictoryCelebration2D : MonoBehaviour
         public List<Transform> waypoints = new List<Transform>();
         public float moveSpeed = 9f;
         public float turnSpeed = 8f;
-        public float bobAmplitude = 0.12f;
+        public float bobAmplitude = 0.2f;
         public float bobFrequency = 5f;
 
         [Header("Confeti Instanciado (Prefab)")]
@@ -26,6 +26,9 @@ public class FullVictoryCelebration2D : MonoBehaviour
         [HideInInspector] public int currentWaypointIndex = 0;
         [HideInInspector] public bool finishedRoute = false;
         [HideInInspector] public float spawnTimer = 0f;
+
+        // Posición real sobre la ruta (sin el vaivén visual)
+        [HideInInspector] public Vector3 pathPos;
     }
 
     [System.Serializable]
@@ -112,6 +115,9 @@ public class FullVictoryCelebration2D : MonoBehaviour
         jet.currentWaypointIndex = 0;
         jet.finishedRoute = false;
         jet.spawnTimer = 0f;
+
+        if (jet.jetTransform != null)
+            jet.pathPos = jet.jetTransform.position;
     }
 
     private void PrepareCheerPeople()
@@ -156,29 +162,32 @@ public class FullVictoryCelebration2D : MonoBehaviour
             return;
         }
 
-        Vector3 currentPos = jet.jetTransform.position;
-        Vector3 toTarget = targetWp.position - currentPos;
-        float distance = toTarget.magnitude;
+        Vector3 target = targetWp.position;
+        Vector3 toTarget = target - jet.pathPos;
 
-        if (distance > 0.05f)
+        // Rotación hacia el waypoint
+        Vector3 dir = Vector3.right;
+        if (toTarget.sqrMagnitude > 0.0001f)
         {
-            Vector3 dir = toTarget.normalized;
-
+            dir = toTarget.normalized;
             float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
             Quaternion targetRot = Quaternion.Euler(0f, 0f, targetAngle);
-            jet.jetTransform.rotation = Quaternion.Lerp(jet.jetTransform.rotation, targetRot, jet.turnSpeed * Time.deltaTime);
-
-            float wave = Mathf.Sin(Time.time * jet.bobFrequency) * jet.bobAmplitude;
-            Vector3 perp = new Vector3(-dir.y, dir.x, 0f);
-            Vector3 nextPos = currentPos + dir * (jet.moveSpeed * Time.deltaTime) + perp * (wave * Time.deltaTime * 8f);
-            jet.jetTransform.position = nextPos;
-
-            SpawnConfettiInstance(jet);
+            jet.jetTransform.rotation = Quaternion.Lerp(
+                jet.jetTransform.rotation, targetRot, jet.turnSpeed * Time.deltaTime);
         }
-        else
-        {
+
+        // MoveTowards nunca se pasa del waypoint, así que siempre llega
+        jet.pathPos = Vector3.MoveTowards(jet.pathPos, target, jet.moveSpeed * Time.deltaTime);
+
+        // El vaivén es solo visual y no afecta a la llegada
+        float wave = Mathf.Sin(Time.time * jet.bobFrequency) * jet.bobAmplitude;
+        Vector3 perp = new Vector3(-dir.y, dir.x, 0f);
+        jet.jetTransform.position = jet.pathPos + perp * wave;
+
+        SpawnConfettiInstance(jet);
+
+        if ((jet.pathPos - target).sqrMagnitude <= 0.0001f)
             AdvanceWaypoint(jet);
-        }
     }
 
     private void SpawnConfettiInstance(FighterJetRoute jet)
@@ -344,7 +353,6 @@ public class FullVictoryCelebration2D : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
         SceneManager.LoadScene("MainMenu");
-
     }
 
     private void AnimateVictoryTitleIdle()

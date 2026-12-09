@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -114,8 +112,6 @@ public class GameManager : MonoBehaviour
 
         } else
         {
-            print("Derrota");
-            print(StaticController.GetPersistentData().lastCompletedLevel);
             StaticController.GetPersistentData().lastCompletedLevel = 0;
             StaticController.GetPersistentData().gameWon = false;
 

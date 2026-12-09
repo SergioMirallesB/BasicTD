@@ -2346,8 +2346,19 @@ MonoBehaviour:
   rounds:
   - key: 0
     value:
-    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
-      amount: 25
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 0.5
+  - key: 1
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 1
+      spawnInterval: 5
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
       spawnInterval: 1
   startingMoney: 1000
   startingHP: 20

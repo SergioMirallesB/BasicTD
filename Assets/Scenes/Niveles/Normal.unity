@@ -4789,9 +4789,9 @@ MonoBehaviour:
   rounds:
   - key: 0
     value:
-    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 20
-      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 25
+      spawnInterval: 0.1
   startingMoney: 1000
   startingHP: 20
 --- !u!114 &624975322

@@ -142,14 +142,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f31fd5e54d518647b2deeba806053bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
-  maxHP: 50
+  maxHP: 15
   speed: 1.5
   damage: 1
   drops:
   - key: 0
     value: 8
   hpBar: {fileID: 5949126452686866133}
-  deathParticlesPrefab: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
 --- !u!1 &3540083192057898441
 GameObject:
   m_ObjectHideFlags: 0

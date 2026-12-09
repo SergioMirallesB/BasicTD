@@ -7525,6 +7525,7 @@ MonoBehaviour:
   - {fileID: 439661139}
   - {fileID: 1107801162}
   - {fileID: 1473590165}
+  - {fileID: 1287820607}
   - {fileID: 1297644165}
   drawSpeed: 6
   disappearAfterSeconds: 2.5
@@ -7582,7 +7583,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 12
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}

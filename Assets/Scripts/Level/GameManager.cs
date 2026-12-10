@@ -69,6 +69,9 @@ public class GameManager : MonoBehaviour
     private void FinishRound()
     {
 
+        scManager.ShowRoundEnded();
+
+
         scManager.EnableStartButton(true);
 
         currentLevel.NextRound();

@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Collections;
 
 public class ScreenManager : MonoBehaviour
 {
@@ -18,6 +19,11 @@ public class ScreenManager : MonoBehaviour
     [SerializeField] private RectTransform buyMenuRect;
     [SerializeField] private RectTransform infoMenuRect;
 
+    // Sprite de "Ronda terminada" (cualquier objeto: UI Image o SpriteRenderer)
+    [SerializeField] private GameObject roundEndedSprite;
+    [SerializeField] private float roundEndedTime = 2f;
+
+
     private bool selectedBaseOnRight;
 
     private Vector2 buyMenuAnchorMin;
@@ -25,6 +31,29 @@ public class ScreenManager : MonoBehaviour
 
     private Vector2 infoMenuAnchorMin;
     private Vector2 infoMenuAnchorMax;
+
+    //Cuando acaba la ronda
+    public void ShowRoundEnded()
+    {
+        if (roundEndedSprite == null) return;
+
+        StopCoroutine(nameof(RoundEndedRoutine));
+        StartCoroutine(RoundEndedRoutine());
+    }
+
+
+
+    private IEnumerator RoundEndedRoutine()
+    {
+        roundEndedSprite.SetActive(true);
+
+        yield return new WaitForSeconds(roundEndedTime);
+
+        roundEndedSprite.SetActive(false);
+    }
+
+
+
 
 
     private void Awake()
@@ -37,7 +66,7 @@ public class ScreenManager : MonoBehaviour
 
 
         CloseMenus();
-    
+
     }
 
 
@@ -174,6 +203,6 @@ public class ScreenManager : MonoBehaviour
             rect.anchorMax = originalMax;
         }
     }
-    
+
 
 }

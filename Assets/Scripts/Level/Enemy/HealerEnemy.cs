@@ -5,29 +5,38 @@ using UnityEngine;
 public class HealerEnemy : Enemy
 {
 
-    [Header("Range")] 
+    [Header("Healer Related")] 
     [SerializeField] private float range = 5f;
     [SerializeField] private int healAmount = 3;
     [SerializeField] private float healSpeed = 1f;
+    [SerializeField] private LayerMask enemiesLayer;
 
-    void Awake()  
+    void Start() 
     {
-
-        Heal();
+        
+        StartCoroutine(RoutineHeal());
 
     }
 
-    private IEnumerator Heal()
+    private IEnumerator RoutineHeal()
     {
         WaitForSeconds healWait = new WaitForSeconds(healSpeed);
+
+        Collider2D[] collisions;
 
         while (true)
         {
 
-            foreach (Collider2D enemy in Physics2D.OverlapCircleAll(transform.position, range, 10))
+            collisions = Physics2D.OverlapCircleAll(transform.position, range, enemiesLayer);
+
+            foreach (Collider2D enemy in collisions)
             {
 
-                enemy.GetComponent<Enemy>().Heal(healAmount);
+                Enemy script = enemy.GetComponentInChildren<Enemy>();
+
+                if (script == null) continue;
+
+                script.Heal(healAmount);
 
             }
 

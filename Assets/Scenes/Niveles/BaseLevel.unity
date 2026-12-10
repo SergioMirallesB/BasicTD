@@ -869,7 +869,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1028177432}
   m_HandleRect: {fileID: 1028177431}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 0.9999999
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2347,6 +2347,12 @@ MonoBehaviour:
   - key: 0
     value:
     - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 1
+      spawnInterval: 0.1
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 1
+      spawnInterval: 0.5
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
       amount: 10
       spawnInterval: 0.5
   - key: 1
@@ -2392,6 +2398,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParticleManager
   tmpParticlePrefabs:
   - {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  - {fileID: 3280519133390621005, guid: a71be3e7990efb040a07565c43cbb198, type: 3}
   - {fileID: 6855314210357232287, guid: 7c2a9b83b809a0848915fabd9596b68b, type: 3}
   - {fileID: 725748389856807714, guid: 4bda94453d2ca7444a0fff05b2d425f5, type: 3}
   - {fileID: 2504214343621411470, guid: 3ed0d324122d7b24eaec75c55c74aafc, type: 3}
@@ -2543,7 +2550,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1824132558}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.73050296
+  m_Size: 0.7405127
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2817,7 +2824,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 57.8
+  m_fontSize: 58.4
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6288,7 +6295,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 105.55
+  m_fontSize: 106.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7561,7 +7568,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 105.55
+  m_fontSize: 106.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

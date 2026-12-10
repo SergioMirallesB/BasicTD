@@ -37,7 +37,7 @@ public abstract class Enemy : MonoBehaviour
 
     // MÉTODOS DE UNITY
     //----------------------------------------------
-    private void Awake()
+    void Awake()
     {
         actualHP = maxHP;
         actualPoint = 0;
@@ -110,13 +110,15 @@ public abstract class Enemy : MonoBehaviour
 
         if (actualHP <= 0) Die(true);
     }
+
     public void Heal(int amount)
     {
+
         this.actualHP += amount;
         if (this.actualHP > this.maxHP) this.actualHP = this.maxHP;
 
+        ParticleManager.Play(Particles.EnemyHeal, this.transform.position - new Vector3(0f, 0.4f, 0f), transform.parent.transform);
         hpBar.value = actualHP;
-
 
     }
 
@@ -155,7 +157,7 @@ public abstract class Enemy : MonoBehaviour
      
 
         // Devuelve el porcentaje del camino que lleva recorrido el enemigo
-    public float GetPathPercentage()
+    public virtual float GetPathPercentage()
     {
         float lastPointTraveled = Vector2.Distance(this.transform.position, pathToFollow[actualPoint].position);
 

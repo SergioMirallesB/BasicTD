@@ -4,6 +4,7 @@ public enum Particles
 {
     // Enemies related
     EnemyDeath,
+    EnemyHeal,
 
     // FeedBack related
 
@@ -37,6 +38,12 @@ public class ParticleManager : MonoBehaviour
 
         Instantiate(particlePrefabs[(int)particle], position, Quaternion.identity);
 
+    }
+
+    public static void Play(Particles particle, Vector3 position, Transform parent)
+    {
+
+        Instantiate(particlePrefabs[(int)particle], position, Quaternion.identity, parent);
 
     }
 

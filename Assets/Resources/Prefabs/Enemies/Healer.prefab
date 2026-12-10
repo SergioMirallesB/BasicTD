@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164fcb7cdee9f1b42b8dbaac1a039b29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealerEnemy
-  maxHP: 200
+  maxHP: 40
   speed: 1
   damage: 3
   drops:
@@ -152,6 +152,9 @@ MonoBehaviour:
   range: 5
   healAmount: 3
   healSpeed: 1
+  enemiesLayer:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!1 &3540083192057898441
 GameObject:
   m_ObjectHideFlags: 0

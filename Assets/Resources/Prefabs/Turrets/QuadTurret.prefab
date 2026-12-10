@@ -175,7 +175,7 @@ MonoBehaviour:
   turretName: Quad Turret
   attacksPerSecond: 0.4
   range: 3
-  price: 400
+  price: 300
   rangeImage: {fileID: 8016487805782765335}
   bulletPrefab: {fileID: 6199132734067663828, guid: 3265c1e028910f548a5883173c0346f9, type: 3}
   shootPoints:

@@ -76,6 +76,9 @@ public class GameManager : MonoBehaviour
 
         currentLevel.NextRound();
 
+        scManager.UpdateRound(currentLevel.GetCurrentRound());
+
+
     }
 
 

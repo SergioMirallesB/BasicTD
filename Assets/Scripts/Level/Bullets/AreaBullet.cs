@@ -7,7 +7,7 @@ public class AreaBullet : Bullet
 
     private void Start()
     {
-
+        Destroy(this.gameObject, lifeTime);
         imgRange.gameObject.SetActive(false);
 
     }

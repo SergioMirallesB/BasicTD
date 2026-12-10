@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultipleShootsTurret
   turretName: Open Triple Turret
-  attacksPerSecond: 1.2
+  attacksPerSecond: 3
   range: 2.5
   price: 220
   rangeImage: {fileID: 8016487805782765335}

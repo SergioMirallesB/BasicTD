@@ -58,7 +58,6 @@ public abstract class Enemy : MonoBehaviour
 
         // Rotación inicial hacia el siguiente punto
         Vector3 targetPosition = pathToFollow[actualPoint + 1].position;
-        transform.rotation = CalculateRotation(targetPosition);
 
 
         // Inicio de la co-rutina de movimiento
@@ -77,9 +76,6 @@ public abstract class Enemy : MonoBehaviour
 
             while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
             {
-                // Rotamos el cuerpo
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, CalculateRotation(targetPosition), 360f * Time.deltaTime);
-
                 // Movemos todo
                 transform.parent.transform.position = Vector3.MoveTowards(transform.parent.transform.position, targetPosition, speed * Time.deltaTime);
 

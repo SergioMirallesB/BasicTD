@@ -196,8 +196,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3419187519292931573}
   - component: {fileID: 7997691612117525210}
-  - component: {fileID: 7775000766356720982}
   - component: {fileID: 6636049124049222689}
+  - component: {fileID: 8169010298702826657}
   m_Layer: 10
   m_Name: Body
   m_TagString: Enemy
@@ -269,8 +269,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 1, g: 0.9099186, b: 0.042452812, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 9f8db78b0c8c13548945e9f4d0825e1b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -280,8 +280,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!60 &7775000766356720982
-PolygonCollider2D:
+--- !u!114 &6636049124049222689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5838708900846546252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f31fd5e54d518647b2deeba806053bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
+  maxHP: 9
+  speed: 6
+  damage: 2
+  drops:
+  - key: 0
+    value: 5
+  hpBar: {fileID: 8374686253143471284}
+--- !u!61 &8169010298702826657
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -314,41 +333,18 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.13066465}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.28866667}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0, y: 0.5773587}
-      - {x: -0.5, y: -0.28866667}
-      - {x: 0.5, y: -0.28866667}
-  m_UseDelaunayMesh: 1
---- !u!114 &6636049124049222689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5838708900846546252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f31fd5e54d518647b2deeba806053bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
-  maxHP: 9
-  speed: 6
-  damage: 1
-  drops:
-  - key: 0
-    value: 10
-  hpBar: {fileID: 8374686253143471284}
+  m_Size: {x: 1, y: 0.7386707}
+  m_EdgeRadius: 0
 --- !u!1 &5856065129360092555
 GameObject:
   m_ObjectHideFlags: 0

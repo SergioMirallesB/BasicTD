@@ -21,6 +21,7 @@ public class Level : MonoBehaviour
     }
     public int GetCurrentHP() { return currentHP; }
     public int GetCurrentMoney() { return currentMoney; }
+    public int GetCurrentRound() { return actualRound; }
 
     // Unity methods
     private void Awake()

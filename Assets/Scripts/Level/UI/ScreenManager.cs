@@ -8,7 +8,10 @@ using System.Collections;
 public class ScreenManager : MonoBehaviour
 {
     // HUD variables
-    [SerializeField] private TextMeshProUGUI txtLife;
+    [SerializeField] private Image[] imgLifes;
+    [SerializeField] private Sprite[] lifeSprites;
+    [SerializeField] private Image[] imgRounds;
+    [SerializeField] private Sprite[] roundsSprites;
     [SerializeField] private TextMeshProUGUI txtMoney;
     [SerializeField] private Button btnStartRound;
 
@@ -73,14 +76,26 @@ public class ScreenManager : MonoBehaviour
     public void UpdateMoney(int money)
     {
 
-        txtMoney.text = "Money: " + money;
+        txtMoney.text = "" + money;
 
     }
 
     public void UpdateHP(int lifes)
     {
+        if (lifes > 19 || lifes < 0) return;
 
-        txtLife.text = "Lifes: " + lifes;
+        int position = lifes / 4;
+        int sprite = lifes % 4;
+
+        imgLifes[position].sprite = lifeSprites[sprite];
+
+        for (int i = position +1 ; i < imgLifes.Length; i++)
+        {
+
+            imgLifes[i].sprite = lifeSprites[0]; 
+
+        }
+
 
     }
 
@@ -204,5 +219,11 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
+    public void UpdateRound(int round)
+    {
+
+        imgRounds[round - 1].sprite = round == 10 ? roundsSprites[1] : roundsSprites[0];
+
+    }
 
 }

@@ -343,7 +343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
   maxHP: 9
-  speed: 3
+  speed: 6
   damage: 1
   drops:
   - key: 0

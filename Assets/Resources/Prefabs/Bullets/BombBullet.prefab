@@ -264,7 +264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaBullet
   speed: 15
-  damage: 10
+  damage: 8
   lifeTime: 5
   range: 2
   imgRange: {fileID: 8597039790966711229}

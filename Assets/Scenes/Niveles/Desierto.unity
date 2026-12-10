@@ -2644,7 +2644,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 7b6b60febc05e874689ebfa20629d1c0, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.744
+  m_Volume: 0.244
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -5597,7 +5597,7 @@ MonoBehaviour:
   clipsDeSonido:
   - {fileID: 8300000, guid: 06b160c61c0dbf848a1a1015bde3cbce, type: 3}
   - {fileID: 8300000, guid: 5dc47c62e2b0ada43bc2213fe0579824, type: 3}
-  - {fileID: 8300000, guid: 4574bebce6317ff4f9c864e94b910b74, type: 3}
+  - {fileID: 8300000, guid: 6f7f2b4041758e044b454979a722e0c4, type: 3}
   - {fileID: 8300000, guid: 6f7f2b4041758e044b454979a722e0c4, type: 3}
   tiempoMinimoEntreSonidos: 4
   tiempoMaximoEntreSonidos: 12
@@ -5620,7 +5620,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.173
   m_Pitch: 1
   Loop: 0
   Mute: 0

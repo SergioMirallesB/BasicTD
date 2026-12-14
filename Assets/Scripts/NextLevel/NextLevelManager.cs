@@ -9,7 +9,7 @@ public class NextLevelManager : MonoBehaviour
     public void OnNextLevel()
     {
 
-        SceneManager.LoadScene(StaticController.GetPersistentData().lastCompletedLevel + 5);
+        SceneManager.LoadScene(Random.Range(5,9));
 
     }
 

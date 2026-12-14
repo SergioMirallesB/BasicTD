@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuadTurret
   turretName: Quad Turret
-  attacksPerSecond: 0.4
+  attacksPerSecond: 1
   range: 3
   price: 300
   rangeImage: {fileID: 8016487805782765335}

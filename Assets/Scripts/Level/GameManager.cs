@@ -94,13 +94,27 @@ public class GameManager : MonoBehaviour
     {
         if (victory)
         {
+            if (SceneManager.GetActiveScene().name == "Tutorial2")
+            {
+            
+                SceneManager.LoadScene(12);
 
 
-            StaticController.GetPersistentData().gameWon = true;
+                StaticController.GetPersistentData().completedTutorial = true;
+            } 
+            
+            else
+            
+            {
+
+                StaticController.GetPersistentData().gameWon = true;
+
+
+                SceneManager.LoadScene("Victoria");
+            }
 
             SaveSystem.Save(StaticController.GetPersistentData());
 
-            SceneManager.LoadScene("Victoria");
 
 
 

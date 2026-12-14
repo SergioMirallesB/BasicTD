@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultipleBulletsTurret
   turretName: Wave Destroyer
-  attacksPerSecond: 1
+  attacksPerSecond: 0.9
   range: 3.5
   price: 500
   rangeImage: {fileID: 8016487805782765335}

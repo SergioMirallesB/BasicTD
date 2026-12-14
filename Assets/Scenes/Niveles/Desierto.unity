@@ -2238,6 +2238,78 @@ MonoBehaviour:
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
       amount: 20
       spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 0.1
+  - key: 2
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 2
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 3
+      spawnInterval: 1
+  - key: 3
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 3
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 15
+      spawnInterval: 1
+  - key: 4
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 25
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 10
+      spawnInterval: 1
+  - key: 5
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 3
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 15
+      spawnInterval: 1
+  - key: 6
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 5
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 20
+      spawnInterval: 0.1
+  - key: 7
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 15
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 0.1
+  - key: 8
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 5
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 5
+      spawnInterval: 1
+  - key: 9
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 5
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 5
+      spawnInterval: 1
+  - key: 10
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 2
+      spawnInterval: 1
   startingMoney: 1000
   startingHP: 20
 --- !u!114 &624975322
@@ -2275,6 +2347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParticleManager
   tmpParticlePrefabs:
   - {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  - {fileID: 3280519133390621005, guid: a71be3e7990efb040a07565c43cbb198, type: 3}
   - {fileID: 6855314210357232287, guid: 7c2a9b83b809a0848915fabd9596b68b, type: 3}
   - {fileID: 725748389856807714, guid: 4bda94453d2ca7444a0fff05b2d425f5, type: 3}
   - {fileID: 2504214343621411470, guid: 3ed0d324122d7b24eaec75c55c74aafc, type: 3}
@@ -3177,7 +3250,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: edb9a3996b6b81140ad0851122f09250, type: 3}
   - {fileID: 8300000, guid: 2cf1ead4aca836541be9f5600e3f8112, type: 3}
   - {fileID: 8300000, guid: 0be39eaacad86234bae9245cd7cd35a5, type: 3}
-  - {fileID: 8300000, guid: c7a9cdbd70dafd24ab54a4c66792ec28, type: 3}
+  - {fileID: 8300000, guid: 5a0d3f12068c05b4b85f4238420887f6, type: 3}
 --- !u!4 &740407661
 Transform:
   m_ObjectHideFlags: 0

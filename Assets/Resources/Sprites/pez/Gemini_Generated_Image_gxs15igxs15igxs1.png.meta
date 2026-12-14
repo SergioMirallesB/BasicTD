@@ -1,0 +1,561 @@
+fileFormatVersion: 2
+guid: 7405e04a82dad444a95d19015c89a410
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3129432600558216525
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_0
+  - first:
+      213: -7636108977845627017
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_1
+  - first:
+      213: -8312450781711914162
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_2
+  - first:
+      213: 3761608783123838918
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_3
+  - first:
+      213: 157547737522085196
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_4
+  - first:
+      213: 6027249169877230602
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_5
+  - first:
+      213: -51130627994868903
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_6
+  - first:
+      213: 8006973386730604609
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_7
+  - first:
+      213: -4934732629551891841
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_8
+  - first:
+      213: 1302082801845207721
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_9
+  - first:
+      213: -4215928022760244289
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_10
+  - first:
+      213: -7477138133491453594
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_11
+  - first:
+      213: -8115817804516543279
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_12
+  - first:
+      213: -630441612567116849
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_13
+  - first:
+      213: -6837098979710269887
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_14
+  - first:
+      213: 4775418589636665074
+    second: Gemini_Generated_Image_gxs15igxs15igxs1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 206
+        width: 221
+        height: 277
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba533751a50294d0800000000000000
+      internalID: -3129432600558216525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_1
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 310
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777175da757170690800000000000000
+      internalID: -7636108977845627017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_2
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 318
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ba4272e0e34ac80800000000000000
+      internalID: -8312450781711914162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_3
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 174
+        width: 188
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7f516224be33430800000000000000
+      internalID: 3761608783123838918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_4
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 198
+        width: 220
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d9b2225d8bf2200800000000000000
+      internalID: 157547737522085196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_5
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 190
+        width: 212
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04ec4faf2715a350800000000000000
+      internalID: 6027249169877230602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_6
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 198
+        width: 204
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9532939f6f85a4ff0800000000000000
+      internalID: -51130627994868903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 182
+        width: 188
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148851a5fdb7e1f60800000000000000
+      internalID: 8006973386730604609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_8
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 247
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ab70a91de448bb0800000000000000
+      internalID: -4934732629551891841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_9
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 206
+        width: 212
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a20128d86de11210800000000000000
+      internalID: 1302082801845207721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_10
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 206
+        width: 212
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbb2ccdcc30e75c0800000000000000
+      internalID: -4215928022760244289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_11
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 190
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661f6b0bb7edb3890800000000000000
+      internalID: -7477138133491453594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_12
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 190
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4300cc4b2de5f80800000000000000
+      internalID: -8115817804516543279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_13
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 174
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3005f81b83047f0800000000000000
+      internalID: -630441612567116849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_14
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 182
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1460f24d3bebd11a0800000000000000
+      internalID: -6837098979710269887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gemini_Generated_Image_gxs15igxs15igxs1_15
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 174
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe1711f7e1b54240800000000000000
+      internalID: 4775418589636665074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gemini_Generated_Image_gxs15igxs15igxs1_0: -3129432600558216525
+      Gemini_Generated_Image_gxs15igxs15igxs1_1: -7636108977845627017
+      Gemini_Generated_Image_gxs15igxs15igxs1_10: -4215928022760244289
+      Gemini_Generated_Image_gxs15igxs15igxs1_11: -7477138133491453594
+      Gemini_Generated_Image_gxs15igxs15igxs1_12: -8115817804516543279
+      Gemini_Generated_Image_gxs15igxs15igxs1_13: -630441612567116849
+      Gemini_Generated_Image_gxs15igxs15igxs1_14: -6837098979710269887
+      Gemini_Generated_Image_gxs15igxs15igxs1_15: 4775418589636665074
+      Gemini_Generated_Image_gxs15igxs15igxs1_2: -8312450781711914162
+      Gemini_Generated_Image_gxs15igxs15igxs1_3: 3761608783123838918
+      Gemini_Generated_Image_gxs15igxs15igxs1_4: 157547737522085196
+      Gemini_Generated_Image_gxs15igxs15igxs1_5: 6027249169877230602
+      Gemini_Generated_Image_gxs15igxs15igxs1_6: -51130627994868903
+      Gemini_Generated_Image_gxs15igxs15igxs1_7: 8006973386730604609
+      Gemini_Generated_Image_gxs15igxs15igxs1_8: -4934732629551891841
+      Gemini_Generated_Image_gxs15igxs15igxs1_9: 1302082801845207721
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

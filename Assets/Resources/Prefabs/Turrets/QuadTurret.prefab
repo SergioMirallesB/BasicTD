@@ -149,7 +149,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 6777caba0bcb62542ab3143186cc52bb, type: 3}
+  m_Sprite: {fileID: 3660837051583274044, guid: b6c9c21a915f90e4cac29b3101a001c9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

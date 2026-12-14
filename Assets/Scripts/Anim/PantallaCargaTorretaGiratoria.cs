@@ -24,7 +24,7 @@ public class PantallaCargaTorretaGiratoria : MonoBehaviour
     private IEnumerator CargarEscenaLentaYGirando()
     {
 
-        int escenaACargar = StaticController.GetPersistentData().completedTutorial ? StaticController.GetPersistentData().lastCompletedLevel + 5 : indiceDelTutorial;
+        int escenaACargar = StaticController.GetPersistentData().completedTutorial ? Random.Range(5, 9) : indiceDelTutorial;
 
         AsyncOperation operacion = SceneManager.LoadSceneAsync(escenaACargar);
         operacion.allowSceneActivation = false;

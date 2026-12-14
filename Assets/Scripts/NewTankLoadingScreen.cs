@@ -144,7 +144,8 @@ public class NewTankLoadingScreen : MonoBehaviour
     private IEnumerator LoadNextScene()
     {
 
-        int nextScene = StaticController.GetPersistentData().completedTutorial ? StaticController.GetPersistentData().lastCompletedLevel + 5 : tutorialSceneIndex;
+
+        int nextScene = StaticController.GetPersistentData().completedTutorial ? Random.Range(5, 9) : tutorialSceneIndex;
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(nextScene);
         if (asyncLoad == null)

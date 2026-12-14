@@ -94,26 +94,14 @@ public class GameManager : MonoBehaviour
     {
         if (victory)
         {
-            StaticController.GetPersistentData().lastCompletedLevel ++;
 
-            if (StaticController.GetPersistentData().lastCompletedLevel >= StaticController.totalLevels)
-            {
 
-                StaticController.GetPersistentData().gameWon = true;
-            }
+            StaticController.GetPersistentData().gameWon = true;
+
             SaveSystem.Save(StaticController.GetPersistentData());
-            
-            if (!StaticController.GetPersistentData().gameWon)
-            {
 
-                SceneManager.LoadScene("SiguienteNivel");
+            SceneManager.LoadScene("Victoria");
 
-            } else
-            {
-
-                SceneManager.LoadScene("Victoria");
-
-            }
 
 
         } else

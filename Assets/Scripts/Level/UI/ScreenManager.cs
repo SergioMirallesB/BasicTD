@@ -101,7 +101,7 @@ public class ScreenManager : MonoBehaviour
 
     public void EnableStartButton(bool enable)
     {
-        btnStartRound.enabled = enable;
+        btnStartRound.interactable = enable;
     }
 
     public void DisplayMenu(Base selectedBase)

@@ -12,7 +12,7 @@ public class BuyMenuTurretHolder : MonoBehaviour
     public void Awake()
     {
         image.sprite = holdingTurret.GetComponent<SpriteRenderer>().sprite;
-        txtPrice.text = holdingTurret.GetComponent<Turret>().GetPrice() + "$";
+        txtPrice.text = holdingTurret.GetComponent<Turret>().GetPrice().ToString();
     }
 
     public static void SetBoundBase(Base selectedBase)

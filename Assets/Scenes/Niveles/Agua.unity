@@ -909,11 +909,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8620588918006998812, guid: 7f906c77905876d488e88e99d13c3d7d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.25
+      value: 8.14
       objectReference: {fileID: 0}
     - target: {fileID: 8620588918006998812, guid: 7f906c77905876d488e88e99d13c3d7d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.91
+      value: -4.45
       objectReference: {fileID: 0}
     - target: {fileID: 8620588918006998812, guid: 7f906c77905876d488e88e99d13c3d7d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2289,6 +2289,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &622653036
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4364354964670000192, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_Name
+      value: CFXR3 Ambient Glows
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000254, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0875
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4364354964670000255, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3801a320e9ae1bf44a14efa194c86c3f, type: 3}
 --- !u!1 &624975317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2369,9 +2434,94 @@ MonoBehaviour:
   - key: 0
     value:
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 20
+      amount: 4
       spawnInterval: 1
-  startingMoney: 1000
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 10
+      spawnInterval: 1
+  - key: 0
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 3
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 1
+  - key: 1
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 5
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 1
+  - key: 2
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 5
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 15
+      spawnInterval: 1
+  - key: 3
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 2
+      spawnInterval: 2
+  - key: 4
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 6
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 3
+      spawnInterval: 1
+  - key: 5
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 3
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 1
+  - key: 6
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 15
+      spawnInterval: 1
+  - key: 7
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 1
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 5
+      spawnInterval: 1
+  - key: 8
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 5
+      spawnInterval: 3
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+      amount: 5
+      spawnInterval: 1
+  - key: 9
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 4
+      spawnInterval: 1
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 15
+      spawnInterval: 1
+  - key: 10
+    value:
+    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
+      amount: 2
+      spawnInterval: 2
+  startingMoney: 100
   startingHP: 20
 --- !u!114 &624975322
 MonoBehaviour:
@@ -2408,6 +2558,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParticleManager
   tmpParticlePrefabs:
   - {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  - {fileID: 3280519133390621005, guid: a71be3e7990efb040a07565c43cbb198, type: 3}
   - {fileID: 6855314210357232287, guid: 7c2a9b83b809a0848915fabd9596b68b, type: 3}
   - {fileID: 725748389856807714, guid: 4bda94453d2ca7444a0fff05b2d425f5, type: 3}
   - {fileID: 2504214343621411470, guid: 3ed0d324122d7b24eaec75c55c74aafc, type: 3}
@@ -3366,6 +3517,16 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 1
       m_TileSpriteIndex: 1
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 7, y: -5, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 2
+      m_TileSpriteIndex: 2
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -5430,7 +5591,7 @@ Tilemap:
     m_RefCount: 148
     m_Data: {fileID: 11400000, guid: d55191cc69a660d4b93aa7f9d28b206d, type: 2}
   - serializedVersion: 2
-    m_RefCount: 25
+    m_RefCount: 26
     m_Data: {fileID: 11400000, guid: db0d84fb7dbc05e4c864975301054336, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
@@ -5440,11 +5601,11 @@ Tilemap:
     m_RefCount: 148
     m_Data: {fileID: -2882895301850712168, guid: ab43672a453cabc49ab64bba243ccb33, type: 3}
   - serializedVersion: 2
-    m_RefCount: 25
+    m_RefCount: 26
     m_Data: {fileID: -4095301023205223618, guid: d0688afdb6350e24f8d58e83db999744, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 231
+    m_RefCount: 232
     m_Data:
       e00: 1
       e01: 0
@@ -5464,7 +5625,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 231
+    m_RefCount: 232
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -12371,3 +12532,4 @@ SceneRoots:
   - {fileID: 389702413}
   - {fileID: 2105075876}
   - {fileID: 375845546}
+  - {fileID: 622653036}

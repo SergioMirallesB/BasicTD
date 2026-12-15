@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f31fd5e54d518647b2deeba806053bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
-  maxHP: 1000
+  maxHP: 2000
   speed: 0.5
   damage: 1000
   drops:

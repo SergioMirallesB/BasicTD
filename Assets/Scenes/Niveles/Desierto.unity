@@ -3268,7 +3268,7 @@ MonoBehaviour:
       amount: 1
       spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 15
+      amount: 10
       spawnInterval: 4
   - key: 5
     value:
@@ -3282,7 +3282,7 @@ MonoBehaviour:
     value:
     - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
       amount: 15
-      spawnInterval: 3
+      spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
       amount: 3
       spawnInterval: 2
@@ -3308,7 +3308,7 @@ MonoBehaviour:
   - key: 9
     value:
     - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
-      amount: 2
+      amount: 1
       spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
       amount: 10

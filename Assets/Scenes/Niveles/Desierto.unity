@@ -3233,68 +3233,62 @@ MonoBehaviour:
   - key: 0
     value:
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 20
-      spawnInterval: 1
-    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
       amount: 10
-      spawnInterval: 0.1
+      spawnInterval: 3
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 2
+      spawnInterval: 3
   - key: 1
     value:
-    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
-      amount: 2
-      spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
-      amount: 3
+      amount: 1
+      spawnInterval: 3
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 2
       spawnInterval: 1
   - key: 2
     value:
-    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
-      amount: 15
-      spawnInterval: 0.1
     - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
       amount: 1
-      spawnInterval: 0.1
+      spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 2
-      spawnInterval: 0.2
-    - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
-      amount: 2
-      spawnInterval: 5
+      amount: 6
+      spawnInterval: 1
   - key: 3
     value:
     - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
-      amount: 25
-      spawnInterval: 1
+      amount: 4
+      spawnInterval: 3
     - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
-      amount: 10
+      amount: 2
       spawnInterval: 1
   - key: 4
     value:
     - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
-      amount: 3
+      amount: 1
       spawnInterval: 2
     - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
       amount: 15
-      spawnInterval: 1
+      spawnInterval: 4
   - key: 5
     value:
     - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
       amount: 5
-      spawnInterval: 1
-    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
-      amount: 20
-      spawnInterval: 0.1
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
+      amount: 3
+      spawnInterval: 2
   - key: 6
     value:
-    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
       amount: 15
-      spawnInterval: 1
-    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
-      amount: 10
-      spawnInterval: 0.1
+      spawnInterval: 3
+    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+      amount: 3
+      spawnInterval: 2
   - key: 7
     value:
-    - enemy: {fileID: 6639865996408755277, guid: f3fce476aa11fec4ab904a7f72f33ce3, type: 3}
+    - enemy: {fileID: 6639865996408755277, guid: bb4dae362b5dedd478a9a37b51a64b1a, type: 3}
       amount: 2
       spawnInterval: 1
     - enemy: {fileID: 6639865996408755277, guid: 2c17ee86f393eae4596d94bf339c8c6f, type: 3}
@@ -3315,8 +3309,11 @@ MonoBehaviour:
     value:
     - enemy: {fileID: 6639865996408755277, guid: 532217aa19381a34da937de02075a0ad, type: 3}
       amount: 2
-      spawnInterval: 1
-  startingMoney: 1000
+      spawnInterval: 2
+    - enemy: {fileID: 6639865996408755277, guid: 22b06209e5b91f04989e31d8faff93e5, type: 3}
+      amount: 10
+      spawnInterval: 3
+  startingMoney: 150
   startingHP: 20
 --- !u!114 &624975322
 MonoBehaviour:
@@ -3694,7 +3691,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 7b6b60febc05e874689ebfa20629d1c0, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.244
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0

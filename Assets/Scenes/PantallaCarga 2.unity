@@ -259,8 +259,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
-  m_sharedMaterial: {fileID: -7832974843644263387, guid: 24607ae3f6d5f8c4f813191b6cf86759, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f9acf4a762ff9e48999c69fb84a0c29, type: 2}
+  m_sharedMaterial: {fileID: 3375101949954367137, guid: 2f9acf4a762ff9e48999c69fb84a0c29, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1403,7 +1403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7f51760f790e04458ae35d7f16bb717, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewTankLoadingScreen
-  targetSceneName: BaseLevel
+  tutorialSceneIndex: 3
   minimumLoadTime: 10
   loadingText: {fileID: 171663317}
   loadingPrefix: Charging
